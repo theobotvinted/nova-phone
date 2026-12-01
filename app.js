@@ -153,8 +153,8 @@
         var p = GAMMES[g][model], rows = [];
         [0, 2, 6, 4, 3, 5, 7].forEach(function (i) {
           var name = NAMES[i]; if (i === 3 && ["8 / SE", "X / XS / XR", "11", "12", "13"].indexOf(g) >= 0) name = "Châssis";
-          var v = i === 0 ? (p[0] != null ? p[0] : p[1]) : p[i];
-          rows.push('<a class="fprice" href="tarifs.html?m=' + encodeURIComponent(model) + "&r=" + (i === 0 ? "e" : i) + '"><span>' + name + (i === 0 && p[0] != null ? " <small>dès</small>" : "") + "</span><b>" + (v == null ? "Sur devis" : v + " €") + "</b></a>");
+          var v = p[i];
+          rows.push('<a class="fprice" href="tarifs.html?m=' + encodeURIComponent(model) + "&r=" + (i === 0 ? "e" : i) + '"><span>' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + "</span><b>" + (v == null ? "Sur devis" : v + " €") + "</b></a>");
         });
         rows.push('<a class="fprice" href="tarifs.html?m=' + encodeURIComponent(model) + '&r=9"><span>Nettoyage complet</span><b>10 €</b></a>');
         step(3, 3, model, '<p class="fnote">Prix TTC, pièce et main-d\'œuvre comprises · garantie 6 mois.</p><div class="fprices">' + rows.join("") + "</div>" +
@@ -266,15 +266,15 @@
 
   function info() {
     var p = GAMMES[gen][model], oled = OLD.indexOf(gen) < 0 && gen !== "X / XS / XR";
-    var QL = oled ? ["Soft OLED", "Original", "Apple démonté"] : ["Compatible", "Original", "Apple démonté"];
-    if (qual === 2 && !DEMO[model]) qual = 0;
+    var QL = ["Premium", "Original"];
+    if (qual > 1) qual = 0;
     var noSoft = p[0] == null;
     return { p: p, oled: oled, QL: QL, noSoft: noSoft, qv: noSoft ? 1 : qual };
   }
   /* Lentille caméra : prix par modèle à renseigner ici, ex. { "iPhone 13": 30 }. Sans prix = sur devis. */
   var LENS = {};
   var CLEAN = 10; /* nettoyage haut-parleurs + connecteur, tous modèles */
-  function priceOf(f, i) { if (i === 9) return CLEAN; if (i === 8) return LENS[model] != null ? LENS[model] : null; return i == null ? (f.qv === 2 ? DEMO[model] : f.p[f.qv]) : f.p[i]; }
+  function priceOf(f, i) { if (i === 9) return CLEAN; if (i === 8) return LENS[model] != null ? LENS[model] : null; return i == null ? (f.qv === 0 ? f.p[0] : null) : f.p[i]; }
   var CHASSIS = ["8 / SE", "X / XS / XR", "11", "12", "13"]; /* avant l'iPhone 14 : châssis complet */
   function nameOf(x) { return x[3] === 3 && CHASSIS.indexOf(gen) >= 0 ? "Châssis" : x[0]; }
   function items(f) {
@@ -293,28 +293,25 @@
   function render() {
     document.getElementById("gens").innerHTML = gens.map(function (g) { return '<button type="button" class="' + (g === gen ? "on" : "") + '" data-g="' + g + '">' + g + "</button>"; }).join("");
     document.getElementById("models").innerHTML = Object.keys(GAMMES[gen]).map(function (m) { return '<button type="button" class="' + (m === model ? "on" : "") + '" data-m="' + m + '">' + m.replace("iPhone ", "") + "</button>"; }).join("");
-    var f = info(), vals = f.p.filter(function (x) { return x != null; }), min = Math.min.apply(null, vals);
+    var f = info(), vals = f.p.filter(function (x, i) { return x != null && i !== 1; }), min = Math.min.apply(null, vals);
 
     var q = "";
-    if (f.noSoft) q = '<p class="qnote"><b>Nouveau modèle :</b> écran d\'origine Apple uniquement pour le moment.</p>';
+    if (f.noSoft) q = '<p class="qnote"><b>Nouveau modèle :</b> écran d\'origine Apple uniquement pour le moment, prix sur WhatsApp.</p>';
     else {
       q = '<div class="qual"><button type="button" class="' + (qual === 0 ? "on" : "") + '" data-q="0">' + f.QL[0] + "</button>" +
-        (DEMO[model] ? '<button type="button" class="' + (qual === 2 ? "on" : "") + '" data-q="2">' + f.QL[2] + "</button>" : "") +
         '<button type="button" class="' + (qual === 1 ? "on" : "") + '" data-q="1">' + f.QL[1] + "</button></div>";
       q += '<p class="qnote">' + (qual === 0
-        ? (f.oled ? "<b>Soft OLED :</b> même technologie que l'écran d'origine, vrais noirs, Face ID et True Tone conservés. Le meilleur rapport qualité/prix."
-                  : "<b>Compatible :</b> écran de qualité, testé avant la pose, garanti 6 mois.")
-        : qual === 2 ? "<b>Apple démonté :</b> écran Apple d'origine récupéré sur un iPhone, testé avant la pose."
-        : "<b>Original :</b> écran Apple d'origine neuf, sur demande.") + "</p>";
+        ? "<b>Premium :</b> écran compatible haute qualité, testé avant la pose, Face ID et True Tone conservés, garanti 6 mois. Le meilleur rapport qualité/prix."
+        : "<b>Original :</b> écran Apple d'origine. Le prix dépend de la disponibilité : demandez-le sur WhatsApp.") + "</p>";
     }
 
     var rows = PARTS.map(function (x) {
       var key = x[3] == null ? "e" : String(x[3]), on = SEL.has(key), pr = priceOf(f, x[3]);
       var d = nameOf(x) === "Châssis" ? "Dos et contour abîmés" : x[1];
-      if (pr == null && x[3] === 8)
-        return '<a class="line" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Bonjour, je voudrais un devis pour la lentille caméra de mon " + model + ".") + '">' +
+      if (pr == null && (x[3] === 8 || x[3] == null))
+        return '<a class="line" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(x[3] === 8 ? "Bonjour, je voudrais un devis pour la lentille caméra de mon " + model + "." : "Bonjour, quel est le prix d'un écran original pour mon " + model + " ?") + '">' +
           '<span class="ck" aria-hidden="true" style="visibility:hidden"></span><span class="ico">' + svg(x[2]) + '</span>' +
-          '<span><b>' + x[0] + '</b><span class="d">' + d + '</span></span><span class="p"><small>Sur devis →</small></span></a>';
+          '<span><b>' + x[0] + '</b><span class="d">' + d + '</span></span><span class="p"><small>' + (x[3] == null ? "Prix sur WhatsApp →" : "Sur devis →") + '</small></span></a>';
       return '<button type="button" class="line' + (on ? " on" : "") + '" data-pick="' + key + '"' + (pr == null ? " disabled" : "") + ' aria-pressed="' + on + '">' +
         '<span class="ck" aria-hidden="true"></span><span class="ico">' + svg(x[2]) + "</span>" +
         "<span><b>" + nameOf(x) + '</b><span class="d">' + d + "</span></span>" +
