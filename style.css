@@ -766,15 +766,15 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 .hero-img .scr{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;overflow:visible}
 .scr .nlogo text{paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:6px}
 .scr .crk path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.scr .crk-s path{stroke:rgba(0,0,0,.55);stroke-width:7}
-.scr .crk-l path{stroke:rgba(255,255,255,.92);stroke-width:2.6}
+.scr .crk-s path{stroke:rgba(0,0,0,.55)}
+.scr .crk-l path{stroke:rgba(255,255,255,.92)}
 .scr .glr{opacity:0}
 @media (prefers-reduced-motion:no-preference){
   .hero-img .scr{animation:phonein 1.1s .2s cubic-bezier(.2,.8,.2,1) backwards}
   .scr .crk path{animation:crkdraw 7s 1.4s ease-out infinite both}
   .scr .crk{animation:crkfade 7s 1.4s ease infinite both}
   .scr .glr{animation:glr 7s 1.4s ease-in-out infinite both}
-  .scr .nlogo{transform-origin:735px 615px;animation:nfix 7s 1.4s ease infinite both}
+  .scr .nlogo{transform-origin:735px 600px;animation:nfix 7s 1.4s ease infinite both}
   .ok-badge{animation:okloop 7s 1.4s cubic-bezier(.3,1.5,.5,1) infinite both}
   .ok-ring svg path{animation:okdrawl 7s 1.4s ease infinite both}
 }
@@ -786,3 +786,23 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 @keyframes okloop{0%,50%{opacity:0;transform:scale(.4)}56%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.8)}}
 @keyframes okdrawl{0%,55%{stroke-dashoffset:24}62%,100%{stroke-dashoffset:0}}
 .scr .glr{transform-box:view-box;transform-origin:735px 560px}
+/* fissure réaliste */
+.scr .crk-s path{stroke:rgba(0,0,0,.45)}
+.scr .crk-l path{stroke:rgba(230,245,255,.9)}
+.scr .crk-h path{stroke:rgba(255,255,255,.55)}
+.scr .crk-s{filter:blur(1.2px)}
+@media (prefers-reduced-motion:no-preference){
+  .scr .crk-sh{animation:shard 7s 1.4s ease infinite both}
+}
+@keyframes shard{0%,4%{opacity:0}7%,100%{opacity:1}}
+/* devis : téléchargement photo / PDF */
+.q-dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.quote .q-dl .btn{margin-top:0}
+.btn-dl{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.btn-dl:hover{background:rgba(255,255,255,.18)}
+.btn-dl svg{width:18px;height:18px}
+/* visuels iPhone réalistes */
+.mvis svg{height:150px;filter:drop-shadow(0 12px 14px rgba(7,20,35,.28))}
+.sh-vis{display:grid;place-items:center;height:190px;margin:4px 0 10px;background:radial-gradient(closest-side,#e9f7fa,transparent);}
+.sh-vis svg{height:180px;width:auto;filter:drop-shadow(0 14px 16px rgba(7,20,35,.3));animation:pop .35s ease}
+@media (max-width:600px){.sh-vis{height:150px}.sh-vis svg{height:140px}}

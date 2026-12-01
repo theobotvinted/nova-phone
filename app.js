@@ -290,6 +290,83 @@
     return "Bonjour, demande de devis Nova Phone\n" + model + "\n" + it.map(function (x) { return "- " + x[0] + " : " + x[1] + " €"; }).join("\n") + "\nTotal : " + tot + " €";
   }
 
+  /* ---------- Téléchargement du devis (photo PNG ou PDF) ---------- */
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function devisCanvas(it, tot) {
+    var W = 1080, H = 820 + it.length * 92, cv = document.createElement("canvas"), c = cv.getContext("2d");
+    cv.width = W; cv.height = H;
+    var F = "Sora, Inter, Arial, sans-serif", d = new Date();
+    var num = "DV-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+    var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#071423"); g.addColorStop(1, "#0b3a4a");
+    c.fillStyle = g; c.fillRect(0, 0, W, 260);
+    var lg = c.createLinearGradient(70, 70, 190, 190); lg.addColorStop(0, "#5eead4"); lg.addColorStop(1, "#38bdf8");
+    c.fillStyle = lg; rr(c, 70, 70, 120, 120, 32); c.fill();
+    c.strokeStyle = "#04121f"; c.lineWidth = 13; c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(108, 160); c.lineTo(108, 102); c.lineTo(113, 102); c.lineTo(152, 146); c.lineTo(152, 100); c.stroke();
+    c.fillStyle = "#fff"; c.font = "800 54px " + F; c.fillText("Nova Phone", 220, 128);
+    c.fillStyle = "#7dd3e3"; c.font = "500 28px " + F; c.fillText("Réparation iPhone · Lyon", 222, 172);
+    c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 36px " + F; c.fillText("DEVIS", W - 70, 118);
+    c.fillStyle = "#9fb3c1"; c.font = "500 24px " + F; c.fillText("N° " + num, W - 70, 156); c.fillText(d.toLocaleDateString("fr-FR"), W - 70, 190);
+    c.textAlign = "left";
+    var y = 340;
+    c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("APPAREIL", 70, y);
+    c.fillStyle = "#071423"; c.font = "800 44px " + F; c.fillText(model, 70, y + 56);
+    y += 120;
+    c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("RÉPARATION", 70, y); c.textAlign = "right"; c.fillText("PRIX TTC", W - 70, y); c.textAlign = "left";
+    y += 22; c.fillStyle = "#e2e8f0"; c.fillRect(70, y, W - 140, 2);
+    it.forEach(function (x) {
+      y += 64; c.fillStyle = "#0f172a"; c.font = "600 32px " + F; c.fillText(x[0], 70, y);
+      c.textAlign = "right"; c.font = "700 32px " + F; c.fillText(x[1] + " €", W - 70, y); c.textAlign = "left";
+      y += 28; c.fillStyle = "#eef2f6"; c.fillRect(70, y, W - 140, 2);
+    });
+    y += 40; c.fillStyle = "#071423"; rr(c, 70, y, W - 140, 110, 24); c.fill();
+    c.fillStyle = "#fff"; c.font = "700 34px " + F; c.fillText("Total", 110, y + 68);
+    c.textAlign = "right"; c.fillStyle = "#5eead4"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
+    y += 170;
+    c.fillStyle = "#334155"; c.font = "500 26px " + F;
+    ["Pièce et main-d'œuvre comprises · Garantie 6 mois", "Diagnostic gratuit · Devis indicatif valable 30 jours"].forEach(function (t) { c.fillText(t, 70, y); y += 40; });
+    y += 20; c.fillStyle = "#14a6c2"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · novaphone-lyon.netlify.app", 70, y);
+    return { cv: cv, num: num };
+  }
+  function pdfFromJpeg(jpg, iw, ih) {
+    var PW = 595, PH = 842, m = 40, dw = PW - 2 * m, dh = dw * ih / iw;
+    if (dh > PH - 2 * m) { dh = PH - 2 * m; dw = dh * iw / ih; }
+    var x = (PW - dw) / 2, y = PH - m - dh;
+    var cs = "q " + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + x.toFixed(2) + " " + y.toFixed(2) + " cm /Im0 Do Q";
+    var parts = [], off = [], len = 0;
+    function add(p) { var b = typeof p === "string" ? new TextEncoder().encode(p) : p; parts.push(b); len += b.length; }
+    function obj(n, body) { off[n] = len; add(n + " 0 obj\n" + body + "\nendobj\n"); }
+    add("%PDF-1.4\n");
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+    off[4] = len; add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + iw + " /Height " + ih + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n"); add(jpg); add("\nendstream\nendobj\n");
+    obj(5, "<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream");
+    var xr = len, t = "xref\n0 6\n0000000000 65535 f \n";
+    for (var i = 1; i <= 5; i++) t += ("000000000" + off[i]).slice(-10) + " 00000 n \n";
+    add(t + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF");
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  function save(blob, name) {
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
+  function downloadDevis(kind) {
+    var f = info(), it = items(f), tot = it.reduce(function (a, x) { return a + x[1]; }, 0);
+    if (!it.length) return;
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      var r = devisCanvas(it, tot), base = "devis-nova-phone-" + model.replace(/\s+/g, "-").toLowerCase();
+      if (kind === "png") r.cv.toBlob(function (b) { save(b, base + ".png"); }, "image/png");
+      else {
+        var bin = atob(r.cv.toDataURL("image/jpeg", 0.92).split(",")[1]), jpg = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+        save(pdfFromJpeg(jpg, r.cv.width, r.cv.height), base + ".pdf");
+      }
+    });
+  }
+
   function render() {
     document.getElementById("gens").innerHTML = gens.map(function (g) { return '<button type="button" class="' + (g === gen ? "on" : "") + '" data-g="' + g + '">' + g + "</button>"; }).join("");
     document.getElementById("models").innerHTML = Object.keys(GAMMES[gen]).map(function (m) { return '<button type="button" class="' + (m === model ? "on" : "") + '" data-m="' + m + '">' + m.replace("iPhone ", "") + "</button>"; }).join("");
@@ -322,7 +399,8 @@
     var quote = it.length
       ? '<div class="quote">' + it.map(function (x) { return '<div class="q-l"><span>' + x[0] + "</span><b>" + x[1] + " €</b></div>"; }).join("") +
         '<div class="q-t"><span>Total</span><b>' + tot + ' €</b></div>' +
-        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent(devisText(it, tot)) + '">' + WA_SVG + "Envoyer mon devis sur WhatsApp</a></div>"
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent(devisText(it, tot)) + '">' + WA_SVG + "Envoyer mon devis sur WhatsApp</a>" +
+        '<div class="q-dl"><button type="button" class="btn btn-dl" data-dl="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Photo</button><button type="button" class="btn btn-dl" data-dl="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>PDF</button></div></div>'
       : '<div class="quote empty"><b>Plusieurs pannes ?</b> Cochez les réparations, le total s\'additionne ici.</div>';
 
     res.innerHTML = '<div class="r-head"><div><small>Tarifs</small><h2>' + model + '</h2></div><div class="min"><small>À partir de</small><b>' + min + " €</b></div></div>" +
@@ -334,6 +412,7 @@
 
   document.querySelector(".picker").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.dl) { downloadDevis(b.dataset.dl); return; }
     var fade = false;
     if (b.dataset.g) { gen = b.dataset.g; model = Object.keys(GAMMES[gen])[0]; SEL.clear(); fade = true; }
     else if (b.dataset.m) { if (b.dataset.m !== model) { SEL.clear(); fade = true; } model = b.dataset.m; }
