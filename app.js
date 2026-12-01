@@ -25,7 +25,7 @@
     back: '<rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8" y="4" width="5.4" height="5.4" rx="1.6"/><path d="M11 15l2.6-2.6M10.4 18l5-5"/>',
     cam: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
     front: '<rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="11" r="2.4"/><path d="M8.6 17.4a3.6 3.6 0 0 1 6.8 0"/>',
-    plug: '<rect x="10" y="2" width="4" height="7.5" rx="2"/><path d="M11.2 4.2v3.2M12.8 4.2v3.2"/><rect x="7.5" y="9.5" width="9" height="7" rx="2.2"/><path d="M12 16.5v5"/>',
+    plug: '<rect x="9.7" y="1.8" width="4.6" height="7.6" rx="2.3"/><path d="M11.1 3.6h1.8M11.1 5.1h1.8M11.1 6.6h1.8M11.1 8.1h1.8" stroke-width="1"/><path d="M8 10.4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5.5c0 .9-.4 1.6-1.1 2.1l-1.1.9h-3.6l-1.1-.9A2.6 2.6 0 0 1 8 15.9z" fill="currentColor" stroke="none"/><rect x="10.7" y="18.6" width="2.6" height="2" rx=".6" fill="currentColor" stroke="none"/><path d="M12 20.6v2.6" stroke-width="2.2"/>',
     lens: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M14.5 4.8l-2.2 4.4 2.6 1.4-1.6 3.2"/>',
     clean: '<path d="M4 20l6-6M9 9l6 6M12.5 4.5l7 7-4 4-7-7z"/><path d="M5 5l1 1M3.5 9h1.5M9 3.5V5"/>',
     spk: '<path d="M3.5 9h4l5-4v14l-5-4h-4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.6a7.4 7.4 0 0 1 0 10.8"/>'
