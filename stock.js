@@ -11,10 +11,29 @@
   function prixMin(list) { return list.length ? Math.min.apply(null, list.map(function (s) { return s.prix; })) : null; }
   function etatNom(id) { for (var i = 0; i < ETATS.length; i++) if (ETATS[i].id === id) return ETATS[i].nom; return id; }
 
-  function phoneSvg(col) {
-    return '<svg viewBox="0 0 60 110" aria-hidden="true"><defs><linearGradient id="g' + col.replace("#", "") + '" x1="0" x2="1"><stop offset="0" stop-color="' + col + '"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="' + col + '"/></linearGradient></defs>' +
-      '<rect x="4" y="3" width="52" height="104" rx="11" fill="' + col + '" stroke="rgba(0,0,0,.18)"/><rect x="4" y="3" width="52" height="104" rx="11" fill="url(#g' + col.replace("#", "") + ')" opacity=".35"/>' +
-      '<rect x="9" y="8" width="20" height="20" rx="6" fill="rgba(0,0,0,.22)"/><circle cx="15" cy="14" r="3.6" fill="#1b1d22"/><circle cx="23" cy="22" r="3.6" fill="#1b1d22"/><circle cx="15" cy="22" r="3.6" fill="#1b1d22"/></svg>';
+  /* Vraies photos quand on les a, sinon dessin du dos fidèle au modèle (bloc photo, couleur) */
+  var PHOTOS = { "iPhone 15 Pro": "media/iph15pro-clean.png", "iPhone 15 Pro Max": "media/iph15pro-clean.png",
+                 "iPhone 16": "media/iph16-clean.png", "iPhone 16 Plus": "media/iph16-clean.png",
+                 "iPhone 15": "media/iph15-clean.png", "iPhone 15 Plus": "media/iph15-clean.png" };
+  function lens(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#15171c" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * .45) + '" fill="#2b3a55"/>'; }
+  function camFor(m) {
+    var pro = /Pro/.test(m), n = m.replace("iPhone ", "");
+    if (/SE/.test(m)) return lens(14, 13, 4.2) + '<circle cx="14" cy="22" r="1.6" fill="#f5e9c8"/>';
+    if (/17 Pro/.test(m)) return '<rect x="5" y="6" width="50" height="22" rx="6" fill="rgba(0,0,0,.14)"/>' + lens(13, 13, 4.2) + lens(13, 22, 4.2) + lens(22, 17.5, 4.2) + '<circle cx="47" cy="12" r="1.8" fill="#f5e9c8"/>';
+    if (/Air/.test(m)) return '<rect x="5" y="6" width="50" height="16" rx="8" fill="rgba(0,0,0,.14)"/>' + lens(14, 14, 4.6) + '<circle cx="24" cy="14" r="1.6" fill="#f5e9c8"/>';
+    if (/^17$/.test(n)) return '<rect x="7" y="6" width="15" height="28" rx="7.5" fill="rgba(0,0,0,.16)"/>' + lens(14.5, 13.5, 4.4) + lens(14.5, 26.5, 4.4);
+    if (/16e/.test(m)) return lens(14, 14, 4.6) + '<circle cx="14" cy="24" r="1.6" fill="#f5e9c8"/>';
+    if (/^16( Plus)?$/.test(n)) return '<rect x="7" y="6" width="15" height="28" rx="7.5" fill="rgba(0,0,0,.16)"/>' + lens(14.5, 13.5, 4.4) + lens(14.5, 26.5, 4.4) + '<circle cx="26" cy="20" r="1.5" fill="#f5e9c8"/>';
+    if (pro) return '<rect x="6" y="6" width="25" height="25" rx="7" fill="rgba(0,0,0,.16)"/>' + lens(13, 12.5, 4.6) + lens(13, 24.5, 4.6) + lens(24, 18.5, 4.6) + '<circle cx="25" cy="10" r="1.5" fill="#f5e9c8"/>';
+    if (/^1[345]( mini| Plus)?$/.test(n)) return '<rect x="6" y="6" width="24" height="24" rx="7" fill="rgba(0,0,0,.14)"/>' + lens(13, 13, 4.6) + lens(23, 23, 4.6) + '<circle cx="24" cy="11" r="1.5" fill="#f5e9c8"/>';
+    return '<rect x="6" y="6" width="22" height="25" rx="7" fill="rgba(0,0,0,.14)"/>' + lens(12.5, 12.5, 4.4) + lens(12.5, 24, 4.4) + '<circle cx="22" cy="12" r="1.5" fill="#f5e9c8"/>';
+  }
+  function phoneVis(m, col) {
+    if (PHOTOS[m]) return '<img src="' + PHOTOS[m] + '" alt="' + esc(m) + '" loading="lazy">';
+    var id = "g" + Math.random().toString(36).slice(2, 7);
+    return '<svg viewBox="0 0 60 110" role="img" aria-label="' + esc(m) + '"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>' +
+      '<rect x="3" y="2" width="54" height="106" rx="' + (/SE/.test(m) ? 8 : 12) + '" fill="' + col + '" stroke="rgba(0,0,0,.25)"/><rect x="3" y="2" width="54" height="106" rx="' + (/SE/.test(m) ? 8 : 12) + '" fill="url(#' + id + ')"/>' +
+      camFor(m) + '<path d="M30 52c1.5-2 3.5-2 4-2 0 1-.5 2.6-2 3.4" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg>';
   }
 
   /* ---------- Grille des modèles ---------- */
@@ -32,7 +51,7 @@
       var d = dispo(x.m), p = prixMin(d);
       return '<button type="button" class="mcard" data-m="' + esc(x.m) + '">' +
         '<span class="st ' + (d.length ? "ok" : "out") + '">' + (d.length ? "En stock" : "Épuisé") + "</span>" +
-        '<span class="mvis">' + phoneSvg(x.couleurs[0][1]) + "</span>" +
+        '<span class="mvis">' + phoneVis(x.m, x.couleurs[0][1]) + "</span>" +
         "<b>" + esc(x.m) + "</b>" +
         '<span class="dots">' + x.couleurs.map(function (c) { return '<i style="background:' + c[1] + '" title="' + esc(c[0]) + '"></i>'; }).join("") + "</span>" +
         '<span class="mgo">' + esc(x.go.join(" · ")) + "</span>" +

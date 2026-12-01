@@ -756,3 +756,8 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 .res.ok .btn-wa{color:#05210f}
 /* iPhone de l'accueil : couleurs d'origine, sans fusion avec le fond */
 .hero-img img{mix-blend-mode:normal}
+.mvis{height:150px}
+.mvis svg{height:140px}
+.mvis img{height:150px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));transition:transform .3s}
+.mcard:hover .mvis img{transform:rotate(-4deg) scale(1.05)}
+.mcard .st{z-index:2}.mvis{position:relative;z-index:1}
