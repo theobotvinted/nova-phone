@@ -457,3 +457,15 @@
       "<strong>" + x.m + '</strong><span class="rcp">' + prix + '</span><span class="rcf">Reconditionné en France</span></a>';
   }).join("");
 })();
+
+/* ---------- Accueil : heure et date réelles sur l'écran de verrouillage ---------- */
+(function () {
+  var t = document.getElementById("lkTime"), d = document.getElementById("lkDate");
+  if (!t) return;
+  function tick() {
+    var n = new Date();
+    t.textContent = n.getHours() + ":" + ("0" + n.getMinutes()).slice(-2);
+    if (d) d.textContent = n.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  }
+  tick(); setInterval(tick, 15000);
+})();
