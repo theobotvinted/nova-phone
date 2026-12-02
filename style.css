@@ -350,7 +350,6 @@ a.line .p small{color:var(--blue);font-weight:700}
 @keyframes arrow{50%{transform:translateX(8px)}}
 .dev.tap .ico,.svc.tap .ico{animation:pop .45s ease}
 @keyframes pop{40%{transform:scale(1.15) rotate(-6deg)}}
-body{animation:pagein .35s ease both}
 @keyframes pagein{from{opacity:0}to{opacity:1}}
 
 /* ---------- Parcours marque → modèle → prix ---------- */
@@ -569,7 +568,6 @@ header.site.scrolled .nav{height:60px}
   footer.site .fcta,footer.site .fg{animation:none}
 
   /* transition entre les pages */
-  body.leaving{opacity:0;transform:translateY(-6px);transition:opacity .28s ease,transform .28s ease}
 }
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(120px,-60px)}}
@@ -842,3 +840,15 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 /* iPhone de l'accueil plus grand */
 @media (min-width:901px){.hero-g{grid-template-columns:.95fr 1.05fr;gap:10px}.hero-img{width:min(640px,112%);margin-right:-30px;justify-self:end}}
 @media (max-width:900px){.hero-img{width:min(420px,96%)}}
+
+/* ---------- Transition entre les pages (comme les sites modernes) ---------- */
+html{background:#fff}
+@view-transition{navigation:auto}
+header.site{view-transition-name:site-header}
+.wa-f{view-transition-name:wa-btn}
+::view-transition-group(site-header),::view-transition-group(wa-btn){animation:none}
+::view-transition-old(root){animation:vt-out .18s ease both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

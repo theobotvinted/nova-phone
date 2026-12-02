@@ -100,8 +100,7 @@
     /* lien dans le même onglet : on laisse l'animation se jouer avant de changer de page */
     if (card.target !== "_blank" && card.href && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
-      setTimeout(function () { document.body.classList.add("leaving"); }, 160);
-      setTimeout(function () { location.href = card.href; }, 420);
+      setTimeout(function () { location.href = card.href; }, 140);
     }
   });
 
@@ -197,19 +196,7 @@
     setDev(location.hash.slice(1));
   })();
 
-  /* ---------- Fondu entre les pages ---------- */
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("a"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      var href = a.getAttribute("href") || "";
-      if (a.target === "_blank" || /^(https?:|mailto:|tel:|#)/.test(href) || href.indexOf(".html") < 0) return;
-      if (a.classList.contains("dev") || a.classList.contains("svc")) return; /* déjà gérés par l'animation au clic */
-      if (href.split("#")[0] === location.pathname.split("/").pop()) return;
-      e.preventDefault(); document.body.classList.add("leaving");
-      setTimeout(function () { location.href = href; }, 260);
-    });
-    window.addEventListener("pageshow", function () { document.body.classList.remove("leaving"); });
-  }
+  /* Transition entre les pages : gérée en CSS (View Transitions), sans délai au clic */
 
   /* ---------- Menu au défilement + compteurs animés ---------- */
   (function () {
