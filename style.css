@@ -852,3 +852,21 @@ header.site{view-transition-name:site-header}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ---------- Bouton flottant « Nous contacter » ---------- */
+.ctf{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px;view-transition-name:wa-btn}
+.ctf-btn{display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 16px;border:0;border-radius:999px;background:var(--grad);color:#04121f;font:700 16px Sora,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(7,20,35,.55);transition:transform .2s}
+.ctf-btn:hover{transform:translateY(-2px)}
+.ctf-btn svg{width:24px;height:24px;display:block}
+.ctf-x{display:none}
+.ctf.open .ctf-o{display:none}.ctf.open .ctf-x{display:block}
+.ctf-menu{width:280px;padding:14px;border-radius:22px;background:#fff;box-shadow:0 24px 60px -18px rgba(7,20,35,.45);border:1px solid #e6edf2;transform-origin:bottom right;opacity:0;transform:translateY(12px) scale(.92);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .25s cubic-bezier(.2,1.2,.4,1),visibility 0s .25s}
+.ctf.open .ctf-menu{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .25s cubic-bezier(.2,1.2,.4,1)}
+.ctf-h{margin:2px 6px 10px;font:700 16px Sora,sans-serif;color:var(--ink)}
+.ctf-h small{display:block;margin-top:2px;font:500 13px Inter,sans-serif;color:var(--mu)}
+.ctf-i{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;color:var(--ink);transition:background .15s}
+.ctf-i:hover{background:var(--blue-l)}
+.ctf-i b{display:block;font-size:15px}.ctf-i small{font-size:13px;color:var(--mu)}
+.ctf-ic{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center}
+.ctf-ic svg{width:24px;height:24px}
+@media (max-width:600px){.ctf{right:12px;bottom:12px}.ctf-btn{height:52px;padding:0 18px 0 14px;font-size:15px}}
