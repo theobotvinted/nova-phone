@@ -1,4 +1,4 @@
-/* Nova Phone, scripts communs */
+/* Zeo Phone, scripts communs */
 (function () {
   var WA = "33752920227";
 
@@ -187,7 +187,7 @@
     var tabs = document.querySelectorAll("[data-dev]");
     function setDev(d) {
       dev = DEV[d] ? d : "telephone"; gen = null; H1.textContent = DEV[dev].h1;
-      document.title = DEV[dev].h1 + " · Nova Phone Lyon";
+      document.title = DEV[dev].h1 + " · Zeo Phone Lyon";
       tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.dev === dev); });
       s1();
     }
@@ -274,7 +274,7 @@
     return out;
   }
   function devisText(it, tot) {
-    return "Bonjour, demande de devis Nova Phone\n" + model + "\n" + it.map(function (x) { return "- " + x[0] + " : " + x[1] + " €"; }).join("\n") + "\nTotal : " + tot + " €";
+    return "Bonjour, demande de devis Zeo Phone\n" + model + "\n" + it.map(function (x) { return "- " + x[0] + " : " + x[1] + " €"; }).join("\n") + "\nTotal : " + tot + " €";
   }
 
   /* ---------- Téléchargement du devis (photo PNG ou PDF) ---------- */
@@ -287,11 +287,10 @@
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
     var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#071423"); g.addColorStop(1, "#0b3a4a");
     c.fillStyle = g; c.fillRect(0, 0, W, 260);
-    var lg = c.createLinearGradient(70, 70, 190, 190); lg.addColorStop(0, "#5eead4"); lg.addColorStop(1, "#38bdf8");
-    c.fillStyle = lg; rr(c, 70, 70, 120, 120, 32); c.fill();
-    c.strokeStyle = "#04121f"; c.lineWidth = 13; c.lineCap = "round"; c.lineJoin = "round";
-    c.beginPath(); c.moveTo(108, 160); c.lineTo(108, 102); c.lineTo(113, 102); c.lineTo(152, 146); c.lineTo(152, 100); c.stroke();
-    c.fillStyle = "#fff"; c.font = "800 54px " + F; c.fillText("Nova Phone", 220, 128);
+    c.strokeStyle = "#fff"; c.lineWidth = 8; rr(c, 100, 62, 66, 136, 18); c.stroke();
+    c.fillStyle = "#fff"; rr(c, 124, 74, 18, 5, 2.5); c.fill();
+    c.fillStyle = "#22d3ee"; c.beginPath(); c.moveTo(140, 96); c.lineTo(118, 134); c.lineTo(133, 134); c.lineTo(126, 166); c.lineTo(149, 126); c.lineTo(134, 126); c.closePath(); c.fill();
+    c.fillStyle = "#fff"; c.font = "800 54px " + F; c.fillText("Zeo Phone", 220, 128);
     c.fillStyle = "#7dd3e3"; c.font = "500 28px " + F; c.fillText("Réparation iPhone · Lyon", 222, 172);
     c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 36px " + F; c.fillText("DEVIS", W - 70, 118);
     c.fillStyle = "#9fb3c1"; c.font = "500 24px " + F; c.fillText("N° " + num, W - 70, 156); c.fillText(d.toLocaleDateString("fr-FR"), W - 70, 190);
@@ -344,7 +343,7 @@
     var f = info(), it = items(f), tot = it.reduce(function (a, x) { return a + x[1]; }, 0);
     if (!it.length) return;
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-      var r = devisCanvas(it, tot), base = "devis-nova-phone-" + model.replace(/\s+/g, "-").toLowerCase();
+      var r = devisCanvas(it, tot), base = "devis-zeo-phone-" + model.replace(/\s+/g, "-").toLowerCase();
       if (kind === "png") r.cv.toBlob(function (b) { save(b, base + ".png"); }, "image/png");
       else {
         var bin = atob(r.cv.toDataURL("image/jpeg", 0.92).split(",")[1]), jpg = new Uint8Array(bin.length);

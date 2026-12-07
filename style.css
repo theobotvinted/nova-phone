@@ -32,7 +32,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--black);color:#fff}
 .nav{height:70px;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
 .logo svg{width:34px;height:34px}
-.logo i{font-style:normal;font-weight:500;color:#9aa3b5}
+.logo i{font-style:normal;font-weight:500;color:#22d3ee}
 .menu{display:flex;gap:4px;list-style:none;margin-left:auto}
 .menu a{display:block;padding:9px 14px;border-radius:10px;font:600 15px Sora,sans-serif;color:#c9ceda;transition:.2s}
 .menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
@@ -745,7 +745,6 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 .line.on .ck{background:var(--grad);border-color:transparent}
 .flow-bar i{background:var(--grad)}
 .quote{background:#071423}
-.logo svg rect{fill:url(#lg)}
 .trust svg{color:#5eead4}
 .hsearch:focus-within{box-shadow:0 0 0 3px rgba(56,189,248,.4)}
 .reco-img{background:radial-gradient(circle at 50% 60%,rgba(56,189,248,.35),transparent 65%)}
