@@ -827,12 +827,7 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 .rcp{flex-direction:column;align-items:flex-start;gap:0}
 @media (prefers-reduced-motion:no-preference){
   .scr .ntfg{animation:ntfloop 8s .5s cubic-bezier(.3,1.2,.4,1) infinite both}
-  .scr .isl{transform-box:fill-box;transform-origin:center;animation:isl 8s .5s cubic-bezier(.3,1.4,.4,1) infinite both}
-  .scr .isl-ok{animation:islok 8s .5s ease infinite both}
 }
-.scr .isl-ok{opacity:0}
-@keyframes isl{0%,1%{transform:none}5%,13%{transform:scale(1.32,1.12)}19%,100%{transform:none}}
-@keyframes islok{0%,3%{opacity:0}6%,13%{opacity:1}17%,100%{opacity:0}}
 @keyframes ntfloop{0%,7%{opacity:0;transform:translateY(-150px) scale(.35)}15%{opacity:1;transform:translateY(6px) scale(1.02)}19%{transform:none}84%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-120px) scale(.5)}}
 @keyframes ntfin{from{opacity:0;transform:translateY(-40px) scale(.92)}to{opacity:1;transform:none}}
 .scr .ntfg{transform-box:fill-box;transform-origin:center}
