@@ -826,9 +826,9 @@ header.site.scrolled{background:rgba(7,20,35,.92)}
 .hero h1{font-size:clamp(38px,4.6vw,64px);line-height:1.05}
 .rcp{flex-direction:column;align-items:flex-start;gap:0}
 @media (prefers-reduced-motion:no-preference){
-  .scr .ntfg{animation:ntfloop 8s .5s cubic-bezier(.3,1.2,.4,1) infinite both}
+  .scr .ntfg{animation:ntfloop 8s .6s linear infinite both}
 }
-@keyframes ntfloop{0%,7%{opacity:0;transform:translateY(-150px) scale(.35)}15%{opacity:1;transform:translateY(6px) scale(1.02)}19%{transform:none}84%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-120px) scale(.5)}}
+@keyframes ntfloop{0%{opacity:0;transform:translateY(-70px) scale(.94);filter:blur(6px);animation-timing-function:cubic-bezier(.16,1,.3,1)}9%{opacity:1;transform:translateY(4px) scale(1.005);filter:blur(0);animation-timing-function:cubic-bezier(.4,0,.2,1)}13%{transform:none}82%{opacity:1;transform:none;filter:blur(0);animation-timing-function:cubic-bezier(.4,0,1,1)}90%,100%{opacity:0;transform:translateY(-50px) scale(.96);filter:blur(4px)}}
 @keyframes ntfin{from{opacity:0;transform:translateY(-40px) scale(.92)}to{opacity:1;transform:none}}
 .scr .ntfg{transform-box:fill-box;transform-origin:center}
 
@@ -865,3 +865,17 @@ header.site{view-transition-name:site-header}
 .ctf-ic{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center}
 .ctf-ic svg{width:24px;height:24px}
 @media (max-width:600px){.ctf{right:12px;bottom:12px}.ctf-btn{height:52px;padding:0 18px 0 14px;font-size:15px}}
+
+/* fond d'écran vivant : les couleurs dérivent doucement */
+@media (prefers-reduced-motion:no-preference){
+  .scr .bl,.scr .rib{transform-box:fill-box;transform-origin:center}
+  .scr .b1{animation:drift1 14s ease-in-out infinite alternate}
+  .scr .b2{animation:drift2 17s ease-in-out infinite alternate}
+  .scr .b3{animation:drift3 19s ease-in-out infinite alternate}
+  .scr .b4{animation:drift1 16s ease-in-out -6s infinite alternate}
+  .scr .rib{animation:ribwave 12s ease-in-out infinite alternate}
+}
+@keyframes drift1{to{transform:translate(70px,60px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-80px,90px) scale(.9)}}
+@keyframes drift3{to{transform:translate(-60px,-80px) scale(1.12)}}
+@keyframes ribwave{to{transform:translateY(-40px) scaleY(1.15)}}
