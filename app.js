@@ -289,7 +289,7 @@
     c.fillStyle = g; c.fillRect(0, 0, W, 260);
     c.strokeStyle = "#fff"; c.lineWidth = 8; rr(c, 100, 62, 66, 136, 18); c.stroke();
     c.fillStyle = "#fff"; rr(c, 124, 74, 18, 5, 2.5); c.fill();
-    c.fillStyle = "#22d3ee"; c.beginPath(); c.moveTo(140, 96); c.lineTo(118, 134); c.lineTo(133, 134); c.lineTo(126, 166); c.lineTo(149, 126); c.lineTo(134, 126); c.closePath(); c.fill();
+    c.fillStyle = "#e2e8f0"; c.beginPath(); c.moveTo(140, 96); c.lineTo(118, 134); c.lineTo(133, 134); c.lineTo(126, 166); c.lineTo(149, 126); c.lineTo(134, 126); c.closePath(); c.fill();
     c.fillStyle = "#fff"; c.font = "800 54px " + F; c.fillText("Zeo Phone", 220, 128);
     c.fillStyle = "#7dd3e3"; c.font = "500 28px " + F; c.fillText("Réparation iPhone · Lyon", 222, 172);
     c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 36px " + F; c.fillText("DEVIS", W - 70, 118);
@@ -308,11 +308,11 @@
     });
     y += 40; c.fillStyle = "#071423"; rr(c, 70, y, W - 140, 110, 24); c.fill();
     c.fillStyle = "#fff"; c.font = "700 34px " + F; c.fillText("Total", 110, y + 68);
-    c.textAlign = "right"; c.fillStyle = "#5eead4"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
+    c.textAlign = "right"; c.fillStyle = "#ffffff"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
     y += 170;
     c.fillStyle = "#334155"; c.font = "500 26px " + F;
     ["Pièce et main-d'œuvre comprises · Garantie 6 mois", "Diagnostic gratuit · Devis indicatif valable 30 jours"].forEach(function (t) { c.fillText(t, 70, y); y += 40; });
-    y += 20; c.fillStyle = "#14a6c2"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.netlify.app", 70, y);
+    y += 20; c.fillStyle = "#64748b"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.netlify.app", 70, y);
     return { cv: cv, num: num };
   }
   function pdfFromJpeg(jpg, iw, ih) {
