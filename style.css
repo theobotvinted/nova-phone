@@ -878,3 +878,5 @@ header.site{view-transition-name:site-header}
 @keyframes drift2{to{transform:translate(-80px,90px) scale(.9)}}
 @keyframes drift3{to{transform:translate(-60px,-80px) scale(1.12)}}
 @keyframes ribwave{to{transform:translateY(-40px) scaleY(1.15)}}
+/* écran de l'iPhone : même fondu en bas que la photo (plus de contour noir) */
+@media (min-width:901px){.hero-img .scr{-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}}
