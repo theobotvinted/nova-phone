@@ -887,3 +887,6 @@ header.site{view-transition-name:site-header}
   .hero-img img,.hero-img .scr{-webkit-mask-image:none;mask-image:none}
 }
 @media (max-width:900px){.hero-img{width:min(520px,100%)}}
+/* taille intermédiaire */
+@media (min-width:901px){.hero-g{grid-template-columns:.95fr 1.05fr}.hero-img{width:min(620px,108%);margin:0 -30px -80px 0}}
+@media (max-width:900px){.hero-img{width:min(440px,96%)}}
