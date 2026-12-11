@@ -312,7 +312,7 @@
     y += 170;
     c.fillStyle = "#334155"; c.font = "500 26px " + F;
     ["Pièce et main-d'œuvre comprises · Garantie 6 mois", "Diagnostic gratuit · Devis indicatif valable 30 jours"].forEach(function (t) { c.fillText(t, 70, y); y += 40; });
-    y += 20; c.fillStyle = "#14a6c2"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.netlify.app", 70, y);
+    y += 20; c.fillStyle = "#14a6c2"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.vercel.app", 70, y);
     return { cv: cv, num: num };
   }
   function pdfFromJpeg(jpg, iw, ih) {
