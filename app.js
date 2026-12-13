@@ -117,7 +117,7 @@
     var PANNES = { ipad: ["Écran / vitre cassée", "Batterie", "Connecteur de charge", "Bouton / caméra", "Ne s'allume plus", "Autre panne"],
                    ordinateur: ["Écran cassé", "Batterie", "Clavier / trackpad", "Lent / virus / nettoyage", "Ne s'allume plus", "Autre panne"],
                    telephone: ["Écran cassé", "Batterie", "Connecteur de charge", "Caméra", "Vitre arrière", "Autre panne"] };
-    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur"];
+    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur", "Lentille caméra"];
     var dev = "telephone", brand = null, gen = null, model = null, hist = [];
     function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function step(n, total, title, html) {
@@ -150,7 +150,7 @@
       if (isApplePhone()) {
         var g = null; for (var k in GAMMES) if (GAMMES[k][model]) g = k;
         var p = GAMMES[g][model], rows = [];
-        [0, 2, 6, 4, 3, 5, 7].forEach(function (i) {
+        [0, 2, 6, 4, 8, 3, 5, 7].forEach(function (i) {
           var name = NAMES[i]; if (i === 3 && ["8 / SE", "X / XS / XR", "11", "12", "13"].indexOf(g) >= 0) name = "Châssis";
           var v = p[i], key = i === 0 ? "e" : String(i);
           var d = name === "Châssis" ? "Dos et contour abîmés" : (PARTS.filter(function (x) { return (x[3] == null ? 0 : x[3]) === i; })[0] || [])[1] || "";
