@@ -5,14 +5,14 @@
   /* ---------- Tarifs : [écran compatible/Soft OLED, écran original, batterie, vitre arrière/châssis, caméra arrière, caméra avant, connecteur, haut-parleur] ---------- */
   var GAMMES = {
     "18": { "iPhone 18 Pro": [null, 470, 110, 190, 290, 110, 110, 70], "iPhone 18 Pro Max": [null, 530, 110, 190, 290, 120, 130, 70] },
-    "17": { "iPhone 17e": [130, 320, 60, 75, 80, 110, 65, 70], "iPhone 17": [160, 430, 60, 120, 115, 110, 70, 70], "iPhone Air": [170, 430, 70, 160, 145, 110, 75, 70], "iPhone 17 Pro": [200, 430, 65, 105, 105, 110, 65, 70], "iPhone 17 Pro Max": [220, 480, 70, 110, 105, 110, 85, 70] },
-    "16": { "iPhone 16e": [120, 300, 60, 75, 80, 110, 65, 70], "iPhone 16": [140, 350, 70, 75, 90, 110, 65, 60], "iPhone 16 Plus": [140, 400, 70, 75, 100, 110, 60, 70], "iPhone 16 Pro": [160, 400, 65, 75, 90, 130, 60, 70], "iPhone 16 Pro Max": [170, 450, 85, 75, 130, 110, 60, 70] },
+    "17": { "iPhone 17": [160, 430, 60, 120, 115, 110, 70, 70], "iPhone Air": [170, 430, 70, 160, 145, 110, 75, 70], "iPhone 17 Pro": [200, 430, 65, 105, 105, 110, 65, 70], "iPhone 17 Pro Max": [220, 480, 70, 110, 105, 110, 85, 70], "iPhone 17e": [130, 320, 60, 75, 80, 110, 65, 70] },
+    "16": { "iPhone 16": [140, 350, 70, 75, 90, 110, 65, 60], "iPhone 16 Plus": [140, 400, 70, 75, 100, 110, 60, 70], "iPhone 16 Pro": [160, 400, 65, 75, 90, 130, 60, 70], "iPhone 16 Pro Max": [170, 450, 85, 75, 130, 110, 60, 70], "iPhone 16e": [120, 300, 60, 75, 80, 110, 65, 70] },
     "15": { "iPhone 15": [120, 320, 70, 70, 70, 110, 60, 60], "iPhone 15 Plus": [120, 360, 70, 70, 70, 110, 60, 60], "iPhone 15 Pro": [130, 360, 70, 70, 105, 110, 60, 60], "iPhone 15 Pro Max": [130, 410, 75, 70, 95, 110, 65, 60] },
     "14": { "iPhone 14": [110, 320, 70, 60, 75, 80, 60, 70], "iPhone 14 Plus": [110, 360, 60, 65, 85, 80, 60, 70], "iPhone 14 Pro": [110, 360, 70, 65, 95, 80, 65, 70], "iPhone 14 Pro Max": [110, 410, 75, 65, 85, 80, 70, 70] },
     "13": { "iPhone 13 mini": [190, 270, 60, 115, 55, 60, 60, 50], "iPhone 13": [100, 320, 70, 110, 55, 60, 60, 50], "iPhone 13 Pro": [100, 320, 70, 135, 105, 60, 60, 50], "iPhone 13 Pro Max": [100, 360, 75, 140, 105, 60, 60, 50] },
     "12": { "iPhone 12 mini": [90, 270, 60, 105, 70, 60, 55, 40], "iPhone 12": [90, 320, 65, 100, 55, 60, 55, 50], "iPhone 12 Pro": [90, 320, 65, 130, 55, 60, 55, 50], "iPhone 12 Pro Max": [90, 360, 70, 130, 95, 60, 60, 50] },
     "11": { "iPhone 11": [60, 90, 60, 100, 50, 60, 55, 50], "iPhone 11 Pro": [65, 100, 60, 130, 70, 60, 65, 50], "iPhone 11 Pro Max": [65, 120, 65, 120, 70, 60, 70, 50] },
-    "X / XS / XR": { "iPhone X": [60, 100, 55, 105, 50, 50, 55, 40], "iPhone XR": [60, 80, 55, 90, 50, 50, 55, 40], "iPhone XS": [60, 100, 60, 105, 90, 50, 55, 40], "iPhone XS Max": [60, 110, 55, 105, 90, 50, 55, 40] },
+    "X / XS / XR": { "iPhone X": [60, 100, 55, 105, 50, 50, 55, 40], "iPhone XS": [60, 100, 60, 105, 90, 50, 55, 40], "iPhone XS Max": [60, 110, 55, 105, 90, 50, 55, 40], "iPhone XR": [60, 80, 55, 90, 50, 50, 55, 40] },
     "8 / SE": { "iPhone 8": [60, 70, 40, 90, 50, 50, 60, 40], "iPhone 8 Plus": [60, 80, 40, 90, 60, 50, 60, 40], "iPhone SE (2020)": [65, 80, 55, 90, 50, 50, 55, 40], "iPhone SE (2022)": [65, 80, 55, 90, 50, 50, 55, 40] }
   };
   /* Écran Apple d'origine démonté (selon modèles) */
@@ -53,7 +53,8 @@
 
   /* ---------- Recherche du header (toutes les pages) ---------- */
   var norm = function (x) { return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/iphone/g, "").replace(/\s+/g, " ").trim(); };
-  var ALL = []; Object.keys(GAMMES).forEach(function (g) { Object.keys(GAMMES[g]).forEach(function (m) { ALL.push(m); }); });
+  function GENS() { var r = function (g) { return g === "8 / SE" ? 8 : g === "X / XS / XR" ? 10 : parseInt(g, 10); }; return Object.keys(GAMMES).sort(function (a, b) { return r(a) - r(b); }); }
+  var ALL = []; GENS().forEach(function (g) { Object.keys(GAMMES[g]).forEach(function (m) { ALL.push(m); }); });
   function findModel(q) {
     var hit = null; if (!q) return null;
     ALL.forEach(function (m) { if (!hit && norm(m) === q) hit = m; });
@@ -134,7 +135,7 @@
     }
     function s2() {
       if (isApplePhone()) {
-        var gens = Object.keys(GAMMES); gen = gen || "13";
+        var gens = GENS(); gen = gen || "13";
         step(2, 3, "Quel modèle d'iPhone ?",
           '<input class="fsearch" id="fIn" placeholder="Tapez votre modèle (ex. : 13 Pro)" autocomplete="off">' +
           '<div class="fchips">' + gens.map(function (g) { return '<button type="button" class="' + (g === gen ? "on" : "") + '" data-g="' + esc(g) + '">' + esc(g) + "</button>"; }).join("") + "</div>" +
@@ -260,7 +261,7 @@
   var res = document.getElementById("res");
   if (!res) return;
 
-  var gens = Object.keys(GAMMES), gen = "13", model = "iPhone 13", qual = 0, SEL = new Set();
+  var gens = GENS(), gen = "13", model = "iPhone 13", qual = 0, SEL = new Set();
   var all = ALL;
   document.getElementById("mdl").innerHTML = all.map(function (m) { return '<option value="' + m + '">'; }).join("");
 
