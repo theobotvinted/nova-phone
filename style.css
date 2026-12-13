@@ -905,3 +905,16 @@ header.site{view-transition-name:site-header}
 .rail-none{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center;color:var(--mu);margin:8px 0 18px}.rail-none b{color:var(--ink)}
 .cat-bar[hidden]{display:none!important}.stock-none a.btn{color:#05210f}
 .stock-none{margin-top:14px}
+
+.avis{padding:64px 0 56px;overflow:hidden}
+.av-moy{color:var(--ink);font:800 20px Sora,sans-serif}
+.av-mq{margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.av-tr{display:flex;gap:16px;width:max-content;animation:avdef linear infinite}
+.av-mq:hover .av-tr{animation-play-state:paused}
+@keyframes avdef{to{transform:translateX(calc(-50% - 8px))}}
+.av{width:300px;flex:none;margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.av-st{color:#f5b301;letter-spacing:2px;font-size:17px}.av-st i{color:#d9dde3;font-style:normal}
+.av blockquote{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
+.av figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:14px}.av figcaption small{color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.av-tr{animation:none}.av-mq{overflow-x:auto}}
+@media (max-width:560px){.av{width:260px}}

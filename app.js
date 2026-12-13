@@ -489,3 +489,24 @@
   document.addEventListener("click", function (e) { if (!box.contains(e.target)) set(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
 })();
+
+/* ---------- Avis clients : bandeau qui défile avant le pied de page ---------- */
+(function () {
+  var A = (window.ZEO_AVIS || []).filter(function (x) { return x && x.texte; });
+  var foot = document.querySelector("footer.site");
+  if (!A.length || !foot) return;
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var moy = A.reduce(function (s, x) { return s + (x.note || 5); }, 0) / A.length;
+  var card = function (x) {
+    var n = Math.max(1, Math.min(5, Math.round(x.note || 5)));
+    return '<figure class="av"><span class="av-st" aria-label="' + n + ' sur 5">' + "★★★★★".slice(0, n) + '<i>' + "★★★★★".slice(n) + "</i></span>" +
+      "<blockquote>" + esc(x.texte) + "</blockquote><figcaption><b>" + esc(x.nom || "Client") + "</b>" + (x.source ? "<small>" + esc(x.source) + "</small>" : "") + "</figcaption></figure>";
+  };
+  var row = A.map(card).join("");
+  var sec = document.createElement("section");
+  sec.className = "avis";
+  sec.innerHTML = '<div class="wrap"><span class="eyebrow">Avis clients</span><h2 class="h2">Ils nous ont fait confiance</h2>' +
+    '<p class="lead"><b class="av-moy">' + moy.toFixed(1).replace(".", ",") + "/5</b> sur " + A.length + " avis</p></div>" +
+    '<div class="av-mq"><div class="av-tr" style="animation-duration:' + Math.max(25, A.length * 8) + 's">' + row + row + "</div></div>";
+  foot.parentNode.insertBefore(sec, foot);
+})();
