@@ -37,7 +37,7 @@
     ["Batterie", "Se vide vite, s'éteint toute seule", "batt", 2],
     ["Vitre arrière", "Dos fissuré", "back", 3],
     ["Caméra arrière", "Photo floue, objectif cassé", "cam", 4],
-    ["Lentille caméra", "Vitre de l'objectif fissurée ou rayée", "lens", 8],
+    ["Lentille caméra arrière", "Vitre de l'objectif fissurée ou rayée", "lens", 8],
     ["Caméra avant", "Selfie flou ou noir", "front", 5],
     ["Connecteur de charge", "Charge mal ou plus du tout", "plug", 6],
     ["Haut-parleur", "Son faible, grésille", "spk", 7],
@@ -117,7 +117,7 @@
     var PANNES = { ipad: ["Écran / vitre cassée", "Batterie", "Connecteur de charge", "Bouton / caméra", "Ne s'allume plus", "Autre panne"],
                    ordinateur: ["Écran cassé", "Batterie", "Clavier / trackpad", "Lent / virus / nettoyage", "Ne s'allume plus", "Autre panne"],
                    telephone: ["Écran cassé", "Batterie", "Connecteur de charge", "Caméra", "Vitre arrière", "Autre panne"] };
-    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur", "Lentille caméra"];
+    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur", "Lentille caméra arrière"];
     var dev = "telephone", brand = null, gen = null, model = null, hist = [];
     function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function step(n, total, title, html) {
@@ -153,10 +153,11 @@
         [0, 2, 6, 4, 8, 3, 5, 7].forEach(function (i) {
           var name = NAMES[i]; if (i === 3 && ["8 / SE", "X / XS / XR", "11", "12", "13"].indexOf(g) >= 0) name = "Châssis";
           var v = p[i], key = i === 0 ? "e" : String(i);
-          var d = name === "Châssis" ? "Dos et contour abîmés" : (PARTS.filter(function (x) { return (x[3] == null ? 0 : x[3]) === i; })[0] || [])[1] || "";
-          rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i><span class="fnm"><span class="fn">' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + '</span><em>' + esc(d) + "</em></span></span><b>" + (v == null ? "Sur devis" : v + " €") + "</b></button>");
+          var pa = PARTS.filter(function (x) { return (x[3] == null ? 0 : x[3]) === i; })[0] || [];
+          var d = name === "Châssis" ? "Dos et contour abîmés" : pa[1] || "";
+          rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg(pa[2]) + '</i><span class="fnm"><span class="fn">' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + '</span><em>' + esc(d) + "</em></span></span>" + (v == null ? '<b class="fsd">Sur devis</b>' : "<b>" + v + " €</b>") + "</button>");
         });
-        rows.push('<button type="button" class="fprice" data-k="9" data-n="Nettoyage complet" data-v="10" aria-pressed="false"><span><i class="fck"></i><span class="fnm"><span class="fn">Nettoyage complet</span><em>Haut-parleurs et connecteur de charge</em></span></span><b>10 €</b></button>');
+        rows.push('<button type="button" class="fprice" data-k="9" data-n="Nettoyage complet" data-v="10" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg("clean") + '</i><span class="fnm"><span class="fn">Nettoyage complet</span><em>Haut-parleurs et connecteur de charge</em></span></span><b>10 €</b></button>');
         step(3, 3, model, '<p class="fnote">Cochez les réparations. Prix TTC, pièce et main-d\'œuvre comprises · garantie 6 mois.</p><div class="fprices" id="fSel">' + rows.join("") + "</div>" +
           '<div class="ftot" id="fTot" hidden><span id="fTotL"></span><b id="fTotV"></b></div>' +
           '<div class="fact"><a class="btn btn-wa" id="fWa" target="_blank" rel="noopener" href="#">Réserver sur WhatsApp</a><a class="btn btn-line" id="fDev" href="#">Télécharger le devis</a></div>');
