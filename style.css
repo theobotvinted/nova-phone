@@ -380,10 +380,17 @@ a.line .p small{color:var(--blue);font-weight:700}
 .fnote{color:var(--mu);font-size:14px;margin-bottom:12px}
 .fnote a{color:var(--blue);font-weight:600}
 .fprices{display:grid;gap:8px}
-.fprice{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;transition:.15s}
+.fprice{width:100%;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;transition:.15s}
 .fprice:hover{border-color:var(--blue)}
 .fprice span{font-weight:600}.fprice small{color:var(--mu);font-weight:500}
 .fprice b{font:800 18px Sora,sans-serif;color:var(--blue)}
+.fprice[aria-pressed=true]{border-color:var(--blue);background:rgba(34,195,221,.08)}
+.fprice span{display:flex;align-items:center;gap:10px}
+.fck{width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;flex:none;display:grid;place-items:center;transition:.15s}
+.fprice[aria-pressed=true] .fck{background:var(--blue);border-color:var(--blue)}
+.fprice[aria-pressed=true] .fck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ftot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}
+.ftot b{font:800 20px Sora,sans-serif}
 .fact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .fact .btn{flex:1}
 @media (max-width:520px){.flow{align-items:flex-end;padding:0}.flow-box{border-radius:22px 22px 0 0;max-height:90vh}}

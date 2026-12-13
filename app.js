@@ -152,12 +152,14 @@
         var p = GAMMES[g][model], rows = [];
         [0, 2, 6, 4, 3, 5, 7].forEach(function (i) {
           var name = NAMES[i]; if (i === 3 && ["8 / SE", "X / XS / XR", "11", "12", "13"].indexOf(g) >= 0) name = "Châssis";
-          var v = p[i];
-          rows.push('<a class="fprice" href="tarifs.html?m=' + encodeURIComponent(model) + "&r=" + (i === 0 ? "e" : i) + '"><span>' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + "</span><b>" + (v == null ? "Sur devis" : v + " €") + "</b></a>");
+          var v = p[i], key = i === 0 ? "e" : String(i);
+          rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i>' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + "</span><b>" + (v == null ? "Sur devis" : v + " €") + "</b></button>");
         });
-        rows.push('<a class="fprice" href="tarifs.html?m=' + encodeURIComponent(model) + '&r=9"><span>Nettoyage complet</span><b>10 €</b></a>');
-        step(3, 3, model, '<p class="fnote">Prix TTC, pièce et main-d\'œuvre comprises · garantie 6 mois.</p><div class="fprices">' + rows.join("") + "</div>" +
-          '<div class="fact"><a class="btn btn-blue" href="tarifs.html?m=' + encodeURIComponent(model) + '">Composer mon devis</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais faire réparer mon " + model + ".") + '">WhatsApp</a></div>');
+        rows.push('<button type="button" class="fprice" data-k="9" data-n="Nettoyage complet" data-v="10" aria-pressed="false"><span><i class="fck"></i>Nettoyage complet</span><b>10 €</b></button>');
+        step(3, 3, model, '<p class="fnote">Cochez les réparations. Prix TTC, pièce et main-d\'œuvre comprises · garantie 6 mois.</p><div class="fprices" id="fSel">' + rows.join("") + "</div>" +
+          '<div class="ftot" id="fTot" hidden><span id="fTotL"></span><b id="fTotV"></b></div>' +
+          '<div class="fact"><a class="btn btn-wa" id="fWa" target="_blank" rel="noopener" href="#">Réserver sur WhatsApp</a><a class="btn btn-line" id="fDev" href="#">Télécharger le devis</a></div>');
+        upd3();
       } else {
         step(3, 4, "Quelle est la panne ?", '<div class="fgrid">' + PANNES[dev].map(function (x) { return '<button type="button" class="fopt" data-p="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + "</div>");
       }
@@ -168,7 +170,21 @@
         '<p class="fnote">Le prix dépend du modèle exact et de la pièce disponible. Envoyez votre demande : nous vous répondons rapidement avec un prix et un rendez-vous.</p>' +
         '<div class="fact"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais un devis.\nAppareil : " + full + "\nPanne : " + panne) + '">Recevoir mon prix sur WhatsApp</a></div>');
     }
+    function upd3() {
+      var on = [].slice.call(C.querySelectorAll(".fprice[aria-pressed=true]")), sum = 0, quote = false;
+      on.forEach(function (x) { if (x.dataset.v === "") quote = true; else sum += +x.dataset.v; });
+      var tot = document.getElementById("fTot"), wa = document.getElementById("fWa"), dv = document.getElementById("fDev");
+      if (!tot) return;
+      tot.hidden = !on.length;
+      document.getElementById("fTotL").textContent = on.length + (on.length > 1 ? " réparations" : " réparation");
+      document.getElementById("fTotV").textContent = sum + " €" + (quote ? " + sur devis" : "");
+      var list = on.map(function (x) { return "- " + x.dataset.n + " : " + (x.dataset.v === "" ? "sur devis" : x.dataset.v + " €"); }).join("\n");
+      wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais faire réparer mon " + model + "." + (on.length ? "\n" + list + "\nTotal : " + sum + " €" + (quote ? " + sur devis" : "") : ""));
+      dv.href = "tarifs.html?m=" + encodeURIComponent(model) + (on.length ? "&r=" + on.map(function (x) { return x.dataset.k; }).join(",") : "");
+    }
     C.addEventListener("click", function (e) {
+      var pk = e.target.closest(".fprice[data-k]");
+      if (pk) { pk.setAttribute("aria-pressed", pk.getAttribute("aria-pressed") !== "true"); upd3(); return; }
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.b) { brand = b.dataset.b; hist.push(s1); s2(); }
       else if (b.dataset.g) { gen = b.dataset.g; s2(); }
@@ -249,7 +265,7 @@
   /* Lien direct : tarifs.html?m=iPhone%2014&r=e */
   var qs = new URLSearchParams(location.search);
   if (qs.get("m") && genOf(qs.get("m"))) { model = qs.get("m"); gen = genOf(model); }
-  if (qs.get("r")) SEL.add(qs.get("r"));
+  if (qs.get("r")) qs.get("r").split(",").forEach(function (k) { SEL.add(k); });
 
   function info() {
     var p = GAMMES[gen][model], oled = OLD.indexOf(gen) < 0 && gen !== "X / XS / XR";
