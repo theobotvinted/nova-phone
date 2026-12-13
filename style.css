@@ -389,6 +389,7 @@ a.line .p small{color:var(--blue);font-weight:700}
 .fck{width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;flex:none;display:grid;place-items:center;transition:.15s}
 .fprice[aria-pressed=true] .fck{background:var(--blue);border-color:var(--blue)}
 .fprice[aria-pressed=true] .fck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.fnm{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px!important;line-height:1.25;text-align:left}.fnm .fn{display:inline!important}.fprice b{white-space:nowrap;margin-left:10px}.fnm em{font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}
 .ftot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}
 .ftot b{font:800 20px Sora,sans-serif}
 .fact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
