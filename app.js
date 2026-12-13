@@ -18,6 +18,7 @@
   /* Écran Apple d'origine démonté (selon modèles) */
   var DEMO = { "iPhone 12 mini": 140, "iPhone 12": 130, "iPhone 12 Pro": 130, "iPhone 12 Pro Max": 220, "iPhone 13 mini": 210, "iPhone 13": 150, "iPhone 13 Pro": 180, "iPhone 13 Pro Max": 210, "iPhone 14": 150, "iPhone 14 Plus": 190, "iPhone 14 Pro": 220, "iPhone 14 Pro Max": 300, "iPhone 15": 190, "iPhone 15 Plus": 190, "iPhone 15 Pro": 290, "iPhone 15 Pro Max": 290, "iPhone 16e": 190, "iPhone 16": 240, "iPhone 16 Plus": 220, "iPhone 16 Pro": 310, "iPhone 16 Pro Max": 390, "iPhone 17e": 190, "iPhone 17": 310, "iPhone Air": 380, "iPhone 17 Pro": 390, "iPhone 17 Pro Max": 410 };
   var OLD = ["8 / SE", "X / XS / XR", "11"];
+  var NOPREM = ["iPhone X", "iPhone XS", "iPhone XS Max"]; /* pas d'écran « premium » sur ces modèles */
 
   var ICONS = {
     screen: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 4.6h3M8.6 8.5l2.6 2.8-1.4 2.1 2.9 2.6M13.6 7.8l-.9 3 2.7 1.4"/>',
@@ -156,7 +157,7 @@
           var v = p[i], key = i === 0 ? "e" : String(i);
           var pa = PARTS.filter(function (x) { return (x[3] == null ? 0 : x[3]) === i; })[0] || [];
           var d = name === "Châssis" ? "Dos et contour abîmés" : pa[1] || "";
-          rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg(pa[2]) + '</i><span class="fnm"><span class="fn">' + name + (i === 0 && p[0] != null ? " <small>premium</small>" : "") + '</span><em>' + esc(d) + "</em></span></span>" + (v == null ? '<b class="fsd">Sur devis</b>' : "<b>" + v + " €</b>") + "</button>");
+          rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg(pa[2]) + '</i><span class="fnm"><span class="fn">' + name + (i === 0 && p[0] != null && NOPREM.indexOf(model) < 0 ? " <small>premium</small>" : "") + '</span><em>' + esc(d) + "</em></span></span>" + (v == null ? '<b class="fsd">Sur devis</b>' : "<b>" + v + " €</b>") + "</button>");
         });
         rows.push('<button type="button" class="fprice" data-k="9" data-n="Nettoyage complet" data-v="10" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg("clean") + '</i><span class="fnm"><span class="fn">Nettoyage complet</span><em>Haut-parleurs et connecteur de charge</em></span></span><b>10 €</b></button>');
         step(3, 3, model, '<p class="fnote">Cochez les réparations. Prix TTC, pièce et main-d\'œuvre comprises · garantie 6 mois.</p><div class="fprices" id="fSel">' + rows.join("") + "</div>" +
@@ -272,10 +273,10 @@
 
   function info() {
     var p = GAMMES[gen][model], oled = OLD.indexOf(gen) < 0 && gen !== "X / XS / XR";
-    var QL = ["Premium", "Original"];
+    var np = NOPREM.indexOf(model) >= 0, QL = [np ? "Compatible" : "Premium", "Original"];
     if (qual > 1) qual = 0;
     var noSoft = p[0] == null;
-    return { p: p, oled: oled, QL: QL, noSoft: noSoft, qv: noSoft ? 1 : qual };
+    return { p: p, oled: oled, QL: QL, np: np, noSoft: noSoft, qv: noSoft ? 1 : qual };
   }
   /* Lentille caméra : prix par modèle à renseigner ici, ex. { "iPhone 13": 30 }. Sans prix = sur devis. */
   var LENS = {};
@@ -383,7 +384,7 @@
       q = '<div class="qual"><button type="button" class="' + (qual === 0 ? "on" : "") + '" data-q="0">' + f.QL[0] + "</button>" +
         '<button type="button" class="' + (qual === 1 ? "on" : "") + '" data-q="1">' + f.QL[1] + "</button></div>";
       q += '<p class="qnote">' + (qual === 0
-        ? "<b>Premium :</b> écran compatible haute qualité, testé avant la pose, Face ID et True Tone conservés, garanti 6 mois. Le meilleur rapport qualité/prix."
+        ? f.np ? "<b>Compatible :</b> écran compatible testé avant la pose, garanti 6 mois." : "<b>Premium :</b> écran compatible haute qualité, testé avant la pose, Face ID et True Tone conservés, garanti 6 mois. Le meilleur rapport qualité/prix."
         : "<b>Original :</b> écran Apple d'origine. Le prix dépend de la disponibilité : demandez-le sur WhatsApp.") + "</p>";
     }
 
