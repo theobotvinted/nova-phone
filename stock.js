@@ -17,32 +17,28 @@
   /* ---------- Grille des modèles ---------- */
   function render() {
     var q = recherche.toLowerCase().replace(/iphone/g, "").trim();
-    var list = MODELES.filter(function (x) {
-      var n = dispo(x.m).length;
-      if (filtre === "stock" && !n) return false;
-      if (filtre === "epuise" && n) return false;
-      return !q || x.m.toLowerCase().indexOf(q) >= 0;
-    });
-    var nb = MODELES.filter(function (x) { return dispo(x.m).length; }).length;
-    document.getElementById("catCount").textContent = nb ? nb + " modèle" + (nb > 1 ? "s" : "") + " en stock" : "Aucun modèle en stock pour le moment";
+    var enStock = MODELES.filter(function (x) { return dispo(x.m).length; });
+    var list = enStock.filter(function (x) { return !q || x.m.toLowerCase().indexOf(q) >= 0; });
+    var nb = enStock.length, bar = document.getElementById("catBar");
+    if (bar) bar.hidden = nb < 4;
+    document.getElementById("catCount").textContent = nb ? nb + " modèle" + (nb > 1 ? "s" : "") + " disponible" + (nb > 1 ? "s" : "") : "";
+    if (!nb) {
+      grid.innerHTML = '<div class="stock-empty stock-none"><b>Aucun iPhone disponible pour le moment.</b>' +
+        "<p>Nos prochains iPhone reconditionnés seront publiés ici dès qu'ils seront prêts. Dites-nous le modèle, la capacité et le budget que vous cherchez : nous vous prévenons en priorité.</p>" +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je cherche un iPhone reconditionné. Modèle : \nCapacité : \nBudget : ") + '">Être prévenu sur WhatsApp</a></div>';
+      return;
+    }
     grid.innerHTML = list.length ? list.map(function (x) {
       var d = dispo(x.m), p = prixMin(d);
       return '<button type="button" class="mcard" data-m="' + esc(x.m) + '">' +
-        '<span class="st ' + (d.length ? "ok" : "out") + '">' + (d.length ? "En stock" : "Épuisé") + "</span>" +
+        '<span class="st ok">' + d.length + (d.length > 1 ? " disponibles" : " disponible") + "</span>" +
         '<span class="mvis">' + phoneVis(x.m, couleurCarte(x)) + "</span>" +
         "<b>" + esc(x.m) + "</b>" +
-        '<span class="dots">' + x.couleurs.map(function (c) { return '<i style="background:' + c[1] + '" title="' + esc(c[0]) + '"></i>'; }).join("") + "</span>" +
-        '<span class="mgo">' + esc(x.go.join(" · ")) + "</span>" +
-        '<span class="mprix">' + (p != null ? "dès <b>" + p + " €</b>" : "Me prévenir quand dispo") + "</span></button>";
+        '<span class="mgo">' + esc(d.map(function (s) { return s.go; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" · ")) + "</span>" +
+        '<span class="mprix">dès <b>' + p + " €</b></span></button>";
     }).join("") : '<p class="stock-empty">Aucun modèle ne correspond.</p>';
   }
 
-  document.getElementById("catF").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-f]"); if (!b) return;
-    filtre = b.dataset.f;
-    this.querySelectorAll("[data-f]").forEach(function (x) { x.classList.toggle("on", x === b); });
-    render();
-  });
   document.getElementById("catQ").addEventListener("input", function (e) { recherche = e.target.value; render(); });
 
   /* ---------- Fiche d'un modèle : état → stockage → couleur ---------- */

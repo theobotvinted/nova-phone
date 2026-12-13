@@ -900,3 +900,8 @@ header.site{view-transition-name:site-header}
 /* taille intermédiaire */
 @media (min-width:901px){.hero-g{grid-template-columns:.95fr 1.05fr}.hero-img{width:min(620px,108%);margin:0 -30px -80px 0}}
 @media (max-width:900px){.hero-img{width:min(440px,96%)}}
+
+.stock-none{text-align:center;padding:36px 24px}.stock-none b{display:block;color:var(--ink);font:700 19px Sora,sans-serif;margin-bottom:8px}.stock-none p{max-width:520px;margin:0 auto 18px}
+.rail-none{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center;color:var(--mu);margin:8px 0 18px}.rail-none b{color:var(--ink)}
+.cat-bar[hidden]{display:none!important}.stock-none a.btn{color:#05210f}
+.stock-none{margin-top:14px}

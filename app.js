@@ -450,15 +450,21 @@
 (function () {
   var el = document.getElementById("homeReco");
   if (!el || !window.NovaVis || !window.NOVA_MODELES) return;
-  var PICK = ["iPhone 16", "iPhone 15 Pro", "iPhone 15", "iPhone 14 Pro", "iPhone 14", "iPhone 13", "iPhone 12", "iPhone 11", "iPhone SE (2022)"];
-  var stock = window.NOVA_STOCK || [];
-  var list = window.NOVA_MODELES.filter(function (x) { return PICK.indexOf(x.m) >= 0; });
-  if (list.length < 4) list = window.NOVA_MODELES.slice(0, 9);
+  var stock = (window.NOVA_STOCK || []).filter(function (s) { return !s.vendu; });
+  var list = window.NOVA_MODELES.filter(function (x) { return stock.some(function (s) { return s.m === x.m; }); });
+  var tip = el.parentNode.querySelector(".rail-tip"), more = el.parentNode.querySelector(".center .btn");
+  if (!list.length) {
+    el.className = "rail-none";
+    el.innerHTML = "<p><b>Nouveaux arrivages bientôt.</b> Nos iPhone reconditionnés sont publiés ici dès qu'ils sont prêts.</p>";
+    if (tip) tip.hidden = true;
+    if (more) more.textContent = "Être prévenu d'un arrivage";
+    return;
+  }
+  if (tip && list.length < 3) tip.hidden = true;
   el.innerHTML = list.map(function (x) {
-    var p = stock.filter(function (s) { return s.m === x.m && !s.vendu; }).map(function (s) { return s.prix; });
-    var prix = p.length ? '<small>à partir de</small><b>' + Math.min.apply(null, p) + " €</b>" : "<small>Prix sur demande</small><b class=\"soon\">Me prévenir</b>";
+    var p = stock.filter(function (s) { return s.m === x.m; }).map(function (s) { return s.prix; });
     return '<a class="rc" href="reconditionnes.html#en-stock"><span class="rcv">' + window.NovaVis.phoneVis(x.m, window.NovaVis.couleurCarte(x)) + "</span>" +
-      "<strong>" + x.m + '</strong><span class="rcp">' + prix + '</span><span class="rcf">Reconditionné en France</span></a>';
+      "<strong>" + x.m + '</strong><span class="rcp"><small>à partir de</small><b>' + Math.min.apply(null, p) + ' €</b></span><span class="rcf">Reconditionné en France</span></a>';
   }).join("");
 })();
 
