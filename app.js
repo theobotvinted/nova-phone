@@ -415,7 +415,7 @@
     var bar = it.length ? '<div class="t-bar"><span><b>' + tot + " €</b><small>" + it.length + (it.length > 1 ? " réparations" : " réparation") + '</small></span><a class="btn btn-wa" target="_blank" rel="noopener" href="' + waHref + '">Envoyer mon devis</a></div>' : "";
 
     res.innerHTML = '<div class="r-grid"><div class="r-main"><div class="r-head"><div><small>Tarifs</small><h2>' + model + '</h2></div><div class="min"><small>À partir de</small><b>' + min + " €</b></div></div>" +
-      q + rows +
+      q + '<div class="tiles">' + rows + "</div>" +
       '<p class="fine">Prix TTC, pièce et main-d\'œuvre comprises · Diagnostic gratuit · Paiement en espèces ou virement instantané.</p></div>' + aside + "</div>" + bar;
   }
 

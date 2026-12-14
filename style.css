@@ -1084,3 +1084,19 @@ footer.site{margin-top:0}
   .g-k{margin:0}
   .g-b{justify-content:flex-start;padding:13px 16px}
 }
+
+/* ===== Tarifs : réparations en grosses cases ===== */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.tiles .line{position:relative;display:grid;grid-template-columns:44px 1fr;grid-template-areas:"ico p" "txt txt";align-items:start;gap:12px;margin:0;padding:16px;border:1.5px solid #e3e8ee;border-radius:18px;min-height:132px}
+.tiles .line .ck{display:none}
+.tiles .line .ico{grid-area:ico;width:44px;height:44px;border-radius:12px;background:#eef8fa}
+.tiles .line > span:nth-of-type(3){grid-area:txt}
+.tiles .line .p{grid-area:p;justify-self:end;align-self:center;font:800 22px Sora,sans-serif;color:var(--ink)}
+.tiles .line .p small{font-size:13px;font-weight:600;color:var(--mu)}
+.tiles .line b{font:700 16px Sora,sans-serif}
+.tiles .line:hover{border-color:#9adbe8}
+.tiles .line.on{border-color:#22c3dd;background:#f2fcfd;box-shadow:0 0 0 3px rgba(34,195,221,.14)}
+.tiles .line.on .p{color:#0f9fb8}
+.tiles .line.on::after{content:"";position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#22c3dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/14px no-repeat}
+.tiles a.line .p small{font-size:13px;color:#0f9fb8;font-weight:700}
+@media (max-width:420px){.tiles{gap:10px}.tiles .line{padding:13px;min-height:124px;gap:10px}.tiles .line .ico{width:38px;height:38px}.tiles .line .p{font-size:19px}.tiles .line b{font-size:14.5px}.tiles .line span.d{font-size:12.5px}}
