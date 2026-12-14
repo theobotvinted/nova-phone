@@ -28,14 +28,17 @@
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je cherche un iPhone reconditionné. Modèle : \nCapacité : \nBudget : ") + '">Être prévenu sur WhatsApp</a></div>';
       return;
     }
-    grid.innerHTML = list.length ? list.map(function (x) {
+    grid.innerHTML = list.length ? list.map(function (x, i) {
       var d = dispo(x.m), p = prixMin(d);
-      return '<button type="button" class="mcard" data-m="' + esc(x.m) + '">' +
-        '<span class="st ok">' + d.length + (d.length > 1 ? " disponibles" : " disponible") + "</span>" +
-        '<span class="mvis">' + phoneVis(x.m, couleurCarte(x)) + "</span>" +
-        "<b>" + esc(x.m) + "</b>" +
-        '<span class="mgo">' + esc(d.map(function (s) { return s.go; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" · ")) + "</span>" +
-        '<span class="mprix">dès <b>' + p + " €</b></span></button>";
+      var gos = d.map(function (s) { return s.go; }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      var ets = d.map(function (s) { return s.etat; }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      var etN = ets.length === 1 ? (ETATS.filter(function (e) { return e.id === ets[0]; })[0] || {}).nom : ets.length + " états";
+      return '<button type="button" class="mcard' + (i === 0 && list.length > 2 ? " star" : "") + '" data-m="' + esc(x.m) + '">' +
+        '<span class="mvis"><span class="mtag">Garanti 6 mois</span>' + phoneVis(x.m, ((x.couleurs.filter(function (c) { return c[0] === (d.slice().sort(function (u, v) { return u.prix - v.prix; })[0] || {}).couleur; })[0]) || [0, couleurCarte(x)])[1]) + "</span>" +
+        '<span class="mbody"><b>' + esc(x.m) + "</b>" +
+        '<span class="mgo">' + esc(gos.join(" · ")) + " · " + esc(etN) + "</span>" +
+        '<span class="mfoot"><span class="mprix"><small>dès</small> ' + p + ' €</span><span class="mgo2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>' +
+        (d.length > 1 ? '<span class="mst">' + d.length + " disponibles</span>" : '<span class="mst">1 disponible</span>') + "</span></button>";
     }).join("") : '<p class="stock-empty">Aucun modèle ne correspond.</p>';
   }
 
@@ -55,27 +58,40 @@
   }
   function close() { sh.classList.remove("open"); setTimeout(function () { sh.hidden = true; }, 250); document.documentElement.style.overflow = ""; }
   function draw() {
+    var eSel = ETATS.filter(function (e) { return e.id === selE; })[0];
     var etats = ETATS.map(function (e) {
       var l = match(e.id), p = prixMin(l);
-      return '<button type="button" class="etat' + (e.id === selE ? " on" : "") + '" data-e="' + e.id + '"><img src="' + e.img + '" alt="' + esc(e.nom) + '" loading="lazy">' +
-        "<b>" + e.nom + '</b><span class="' + (l.length ? "ok" : "out") + '">' + (l.length ? "dès " + p + " €" : "Épuisé") + "</span></button>";
+      return '<button type="button" class="pk' + (e.id === selE ? " on" : "") + (l.length ? "" : " out") + '" data-e="' + e.id + '"><b>' + e.nom + "</b><small>" + (l.length ? "dès " + p + " €" : "Épuisé") + "</small></button>";
     }).join("");
-    var eSel = ETATS.filter(function (e) { return e.id === selE; })[0];
-    var gos = cur.go.map(function (g) { var n = match(selE, g).length; return '<button type="button" class="opt' + (g === selG ? " on" : "") + (n ? "" : " out") + '" data-g="' + esc(g) + '">' + esc(g) + "</button>"; }).join("");
-    var cols = cur.couleurs.map(function (c) { var n = match(selE, selG, c[0]).length; return '<button type="button" class="sw' + (c[0] === selC ? " on" : "") + (n ? "" : " out") + '" data-c="' + esc(c[0]) + '" title="' + esc(c[0]) + '"><i style="background:' + c[1] + '"></i><span>' + esc(c[0]) + "</span></button>"; }).join("");
+    var base = prixMin(match(selE)), goP = {};
+    cur.go.forEach(function (g) { goP[g] = prixMin(match(selE, g)); });
+    var gos = cur.go.map(function (g) {
+      var n = match(selE, g).length, dlt = n ? goP[g] - base : 0;
+      return '<button type="button" class="pk' + (g === selG ? " on" : "") + (n ? "" : " out") + '" data-g="' + esc(g) + '"><b>' + esc(g) + "</b><small>" + (!n ? "Épuisé" : dlt > 0 ? "+" + dlt + " €" : "Le moins cher") + "</small></button>";
+    }).join("");
+    var cols = cur.couleurs.map(function (c) { var n = match(selE, selG, c[0]).length; return '<button type="button" class="sw' + (c[0] === selC ? " on" : "") + (n ? "" : " out") + '" data-c="' + esc(c[0]) + '"><i style="background:' + c[1] + '"></i><span>' + esc(c[0]) + "</span></button>"; }).join("");
     var hit = match(selE, selG, selC), p = prixMin(hit);
-    var label = cur.m + " · " + selG + " · " + selC + " · " + eSel.nom;
-    var res = hit.length
-      ? '<div class="res ok"><div><span class="st ok">En stock</span><b>' + p + ' €</b><small>' + esc(label) + "</small></div>" +
-        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais l'" + label + " à " + p + " €. Est-il toujours disponible ?") + '">Je le veux</a></div>'
-      : '<div class="res out"><div><span class="st out">Épuisé</span><small>' + esc(label) + "</small><small>Cette version n'est pas disponible pour le moment. On peut vous prévenir dès qu'elle arrive.</small></div>" +
-        '<a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, prévenez-moi quand vous avez l'" + label + ".") + '">Me prévenir</a></div>';
-    sb.innerHTML = '<div class="sh-h"><h3>' + esc(cur.m) + '</h3><button type="button" class="flow-x" data-close aria-label="Fermer">×</button></div>' +
-      '<div class="sh-vis">' + phoneVis(cur.m, (cur.couleurs.filter(function (c) { return c[0] === selC; })[0] || cur.couleurs[0])[1]) + "</div>" +
-      '<p class="sh-l">1. État</p><div class="etats">' + etats + '</div><p class="sh-d">' + esc(eSel.txt) + "</p>" +
-      '<p class="sh-l">2. Stockage</p><div class="opts">' + gos + "</div>" +
-      '<p class="sh-l">3. Couleur <span>' + esc(selC) + '</span></p><div class="sws">' + cols + "</div>" + res +
-      '<p class="fine">Batterie testée · Câble de charge offert · Remise en main propre à Lyon · Paiement espèces ou virement instantané.</p>';
+    var label = cur.m + " " + selG + " " + selC + " (" + eSel.nom.toLowerCase() + ")";
+    var wa = "https://wa.me/" + WA + "?text=";
+    var box = hit.length
+      ? '<div class="pbox"><span class="st ok">En stock</span><div class="pb-p">' + p + ' €</div><p class="pb-l">' + esc(label) + "</p>" +
+        '<a class="btn btn-wa pb-cta" target="_blank" rel="noopener" href="' + wa + encodeURIComponent("Bonjour, je voudrais l'" + label + " à " + p + " €. Est-il toujours disponible ?") + '">Je le réserve sur WhatsApp</a>'
+      : '<div class="pbox"><span class="st out">Pas en stock</span><div class="pb-p pb-na">—</div><p class="pb-l">' + esc(label) + " n'est pas disponible pour le moment.</p>" +
+        '<a class="btn btn-dark pb-cta" target="_blank" rel="noopener" href="' + wa + encodeURIComponent("Bonjour, prévenez-moi quand vous avez l'" + label + ".") + '">Me prévenir à l\'arrivée</a>';
+    box += '<div class="pb-q"><span class="pb-av" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="1.6" width="16" height="28.8" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17.6 9.4 12.3 17.7h3.9l-1.6 6.9 5.7-9.1h-3.9z" fill="#22d3ee"/></svg></span><span><b>Une question avant de vous décider ?</b><a href="tel:+33752920227">07 52 92 02 27</a> · <a target="_blank" rel="noopener" href="' + wa + encodeURIComponent("Bonjour, j'ai une question sur l'" + label + ".") + '">WhatsApp</a></span></div>' +
+      '<ul class="pb-ok"><li>Garantie 6 mois</li><li>Batterie testée</li><li>Câble de charge offert</li><li>Remise en main propre à Lyon</li></ul></div>';
+    sb.innerHTML = '<button type="button" class="sh-x" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="pd">' +
+        '<div class="pd-vis"><span class="mtag">Garanti 6 mois</span>' + phoneVis(cur.m, (cur.couleurs.filter(function (c) { return c[0] === selC; })[0] || cur.couleurs[0])[1]) + "</div>" +
+        '<div class="pd-opt"><p class="pd-k">iPhone reconditionné</p><h3>' + esc(cur.m) + "</h3>" +
+          '<p class="sh-l">État <span>' + esc(eSel.nom) + '</span></p><div class="pks">' + etats + '</div><p class="sh-d">' + esc(eSel.txt) + "</p>" +
+          '<p class="sh-l">Stockage <span>' + esc(selG) + '</span></p><div class="pks">' + gos + "</div>" +
+          '<p class="sh-l">Couleur <span>' + esc(selC) + '</span></p><div class="sws">' + cols + "</div>" +
+        "</div>" + box +
+      "</div>" +
+      '<div class="pd-bar"><span><b>' + (hit.length ? p + " €" : "Pas en stock") + "</b><small>" + esc(selG + " · " + selC) + "</small></span>" +
+        (hit.length ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa + encodeURIComponent("Bonjour, je voudrais l'" + label + " à " + p + " €. Est-il toujours disponible ?") + '">Réserver</a>'
+                    : '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + wa + encodeURIComponent("Bonjour, prévenez-moi quand vous avez l'" + label + ".") + '">Me prévenir</a>') + "</div>";
   }
   grid.addEventListener("click", function (e) { var b = e.target.closest(".mcard"); if (b) open(b.dataset.m); });
   sh.addEventListener("click", function (e) {

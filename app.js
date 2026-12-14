@@ -402,16 +402,21 @@
     }).join("");
 
     var it = items(f), tot = it.reduce(function (a, x) { return a + x[1]; }, 0);
-    var quote = it.length
-      ? '<div class="quote">' + it.map(function (x) { return '<div class="q-l"><span>' + x[0] + "</span><b>" + x[1] + " €</b></div>"; }).join("") +
-        '<div class="q-t"><span>Total</span><b>' + tot + ' €</b></div>' +
-        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent(devisText(it, tot)) + '">' + WA_SVG + "Envoyer mon devis sur WhatsApp</a>" +
-        '<div class="q-dl"><button type="button" class="btn btn-dl" data-dl="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Photo</button><button type="button" class="btn btn-dl" data-dl="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>PDF</button></div></div>'
-      : '<div class="quote empty"><b>Plusieurs pannes ?</b> Cochez les réparations, le total s\'additionne ici.</div>';
+    var waHref = "https://wa.me/" + WA + "?text=" + encodeURIComponent(it.length ? devisText(it, tot) : "Bonjour, j'ai une question sur la réparation de mon " + model + ".");
+    var CHK = '<ul class="pb-ok"><li>Pièce et main-d\'œuvre comprises</li><li>Garantie 6 mois</li><li>30 min en moyenne</li><li>Payé après réparation</li></ul>';
+    var aside = '<aside class="pbox tbox"><small class="pb-k">' + model + "</small>" +
+      (it.length
+        ? '<div class="pb-p">' + tot + ' €</div><div class="tb-l">' + it.map(function (x) { return '<div class="q-l"><span>' + x[0] + "</span><b>" + x[1] + " €</b></div>"; }).join("") + "</div>" +
+          '<a class="btn btn-wa pb-cta" target="_blank" rel="noopener" href="' + waHref + '">' + WA_SVG + "Envoyer mon devis</a>" +
+          '<div class="q-dl"><button type="button" class="btn btn-dl" data-dl="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Photo</button><button type="button" class="btn btn-dl" data-dl="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>PDF</button></div>'
+        : '<div class="pb-p"><small>dès</small> ' + min + ' €</div><p class="pb-l">Cochez une ou plusieurs réparations : le total s\'affiche ici.</p>') +
+      '<div class="pb-q"><span class="pb-av" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="1.6" width="16" height="28.8" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17.6 9.4 12.3 17.7h3.9l-1.6 6.9 5.7-9.1h-3.9z" fill="#22d3ee"/></svg></span><span><b>Un doute sur la panne ?</b><a href="tel:+33752920227">07 52 92 02 27</a> · <a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, j'ai une question sur la réparation de mon " + model + ".") + '">WhatsApp</a></span></div>' +
+      CHK + "</aside>";
+    var bar = it.length ? '<div class="t-bar"><span><b>' + tot + " €</b><small>" + it.length + (it.length > 1 ? " réparations" : " réparation") + '</small></span><a class="btn btn-wa" target="_blank" rel="noopener" href="' + waHref + '">Envoyer mon devis</a></div>' : "";
 
-    res.innerHTML = '<div class="r-head"><div><small>Tarifs</small><h2>' + model + '</h2></div><div class="min"><small>À partir de</small><b>' + min + " €</b></div></div>" +
-      q + rows + quote +
-      '<p class="fine">Prix TTC, pièce et main-d\'œuvre comprises · Diagnostic gratuit · Garantie 6 mois · Paiement en espèces ou virement instantané.</p>';
+    res.innerHTML = '<div class="r-grid"><div class="r-main"><div class="r-head"><div><small>Tarifs</small><h2>' + model + '</h2></div><div class="min"><small>À partir de</small><b>' + min + " €</b></div></div>" +
+      q + rows +
+      '<p class="fine">Prix TTC, pièce et main-d\'œuvre comprises · Diagnostic gratuit · Paiement en espèces ou virement instantané.</p></div>' + aside + "</div>" + bar;
   }
 
   var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
