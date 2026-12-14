@@ -923,3 +923,14 @@ header.site{view-transition-name:site-header}
 .dc-ph{background:#effcfb;border-color:#cdeff0}.dc-ph::before{background:#c9f1f0}.dc-ph:hover{border-color:#22c3dd}
 .dc-tb{background:#fff7ea;border-color:#f8e3bf}.dc-tb::before{background:#fde7b8}.dc-tb:hover{border-color:#f59e0b}
 .dc-pc{background:#f1f2fe;border-color:#dcdffb}.dc-pc::before{background:#dbe0fd}.dc-pc:hover{border-color:#6366f1}
+
+/* Bloc « Qui répare votre iPhone ? » */
+.me{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.me-ph{margin:0;transform:rotate(-1.5deg)}
+.me-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 2px 0 #fff,0 0 0 8px #fff,0 26px 50px -24px rgba(7,20,35,.45)}
+.me-ph figcaption{margin-top:18px;font-size:13px;color:var(--mu);padding-left:4px}
+.me-l{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
+.me-l li{position:relative;padding-left:22px;line-height:1.55;color:var(--mu)}
+.me-l li b{color:var(--ink)}
+.me-l li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+@media (max-width:820px){.me{grid-template-columns:1fr;gap:28px}.me-ph{max-width:360px}}
