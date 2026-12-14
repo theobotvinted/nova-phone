@@ -302,7 +302,7 @@
   function devisCanvas(it, tot) {
     var W = 1080, H = 820 + it.length * 92, cv = document.createElement("canvas"), c = cv.getContext("2d");
     cv.width = W; cv.height = H;
-    var F = "Sora, Inter, Arial, sans-serif", d = new Date();
+    var F = "'Space Grotesk', Inter, Arial, sans-serif", d = new Date();
     var num = "DV-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
     var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#071423"); g.addColorStop(1, "#0b3a4a");
