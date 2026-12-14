@@ -1105,3 +1105,8 @@ footer.site{margin-top:0}
 .guide .g-s{margin:14px 0 0;max-width:520px;border:0;box-shadow:0 10px 24px -16px rgba(6,34,43,.6)}
 .guide .g-s .btn{background:#0b1620;color:#fff}
 @media (max-width:640px){.guide .g-s{max-width:none;width:100%}}
+.burger .b-x{display:none}.burger[aria-expanded="true"] .b-x{display:block}.burger[aria-expanded="true"] .b-o{display:none}
+@media (max-width:640px){
+  .ctf-btn{padding:0;width:56px;height:56px;justify-content:center;border-radius:50%}
+  .ctf-btn b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
