@@ -921,5 +921,5 @@ header.site{view-transition-name:site-header}
 
 /* Cartes appareils : une couleur par appareil */
 .dc-ph{background:#effcfb;border-color:#cdeff0}.dc-ph::before{background:#c9f1f0}.dc-ph:hover{border-color:#22c3dd}
-.dc-tb{background:#fdf0f7;border-color:#f6d3e6}.dc-tb::before{background:#fbd3ea}.dc-tb:hover{border-color:#ec4899}
+.dc-tb{background:#fff7ea;border-color:#f8e3bf}.dc-tb::before{background:#fde7b8}.dc-tb:hover{border-color:#f59e0b}
 .dc-pc{background:#f1f2fe;border-color:#dcdffb}.dc-pc::before{background:#dbe0fd}.dc-pc:hover{border-color:#6366f1}
