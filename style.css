@@ -918,3 +918,14 @@ header.site{view-transition-name:site-header}
 .av figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:14px}.av figcaption small{color:var(--mu)}
 @media (prefers-reduced-motion:reduce){.av-tr{animation:none}.av-mq{overflow-x:auto}}
 @media (max-width:560px){.av{width:260px}}
+
+/* Cartes appareils (accueil) */
+.devices.dev3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.d3{position:relative;display:flex;align-items:center;height:118px;padding:0 0 0 28px;border-radius:14px;overflow:hidden;border:1px solid rgba(7,20,35,.06);transition:transform .2s,box-shadow .2s}
+.d3-ph{background:#f1edfb}.d3-tb{background:#fdebf3}.d3-pc{background:#eaf3fc}
+.d3 .dt{position:relative;z-index:1;display:flex;flex-direction:column;font-size:17px;color:#1c1c22;line-height:1.3}
+.d3 .dt b{font:700 18px Sora,sans-serif;color:#1c1c22}
+.d3 svg{position:absolute;right:0;bottom:0;height:100%;width:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:100% 100%}
+.d3:hover{transform:translateY(-3px);box-shadow:0 18px 32px -22px rgba(7,20,35,.55)}
+.d3:hover svg{transform:translate(-6px,-4px) rotate(-3deg)}
+@media (max-width:860px){.devices.dev3{grid-template-columns:1fr;gap:12px}.d3{height:104px}}
