@@ -384,7 +384,7 @@
       q = '<div class="qual"><button type="button" class="' + (qual === 0 ? "on" : "") + '" data-q="0">' + f.QL[0] + "</button>" +
         '<button type="button" class="' + (qual === 1 ? "on" : "") + '" data-q="1">' + f.QL[1] + "</button></div>";
       q += '<p class="qnote">' + (qual === 0
-        ? f.np ? "<b>Compatible :</b> écran compatible testé avant la pose, garanti 6 mois." : "<b>Premium :</b> écran compatible haute qualité, testé avant la pose, Face ID et True Tone conservés, garanti 6 mois. Le meilleur rapport qualité/prix."
+        ? f.np ? "<b>Compatible :</b> écran compatible testé avant la pose, garanti 6 mois." : "<b>Premium :</b> écran compatible haute qualité, testé avant la pose, Face ID et True Tone conservés."
         : "<b>Original :</b> écran Apple d'origine. Le prix dépend de la disponibilité : demandez-le sur WhatsApp.") + "</p>";
     }
 
@@ -404,7 +404,7 @@
     var it = items(f), tot = it.reduce(function (a, x) { return a + x[1]; }, 0);
     var waHref = "https://wa.me/" + WA + "?text=" + encodeURIComponent(it.length ? devisText(it, tot) : "Bonjour, j'ai une question sur la réparation de mon " + model + ".");
     var CHK = '<ul class="pb-ok"><li>Pièce et main-d\'œuvre comprises</li><li>Garantie 6 mois</li><li>30 min en moyenne</li><li>Payé après réparation</li></ul>';
-    var aside = '<aside class="pbox tbox"><small class="pb-k">' + model + "</small>" +
+    var aside = '<aside class="pbox tbox"><small class="pb-k">' + (it.length ? "Votre devis" : "Votre total") + "</small>" +
       (it.length
         ? '<div class="pb-p">' + tot + ' €</div><div class="tb-l">' + it.map(function (x) { return '<div class="q-l"><span>' + x[0] + "</span><b>" + x[1] + " €</b></div>"; }).join("") + "</div>" +
           '<a class="btn btn-wa pb-cta" target="_blank" rel="noopener" href="' + waHref + '">' + WA_SVG + "Envoyer mon devis</a>" +
@@ -414,9 +414,9 @@
       CHK + "</aside>";
     var bar = it.length ? '<div class="t-bar"><span><b>' + tot + " €</b><small>" + it.length + (it.length > 1 ? " réparations" : " réparation") + '</small></span><a class="btn btn-wa" target="_blank" rel="noopener" href="' + waHref + '">Envoyer mon devis</a></div>' : "";
 
-    res.innerHTML = '<div class="r-grid"><div class="r-main"><div class="r-head"><div><small>Tarifs</small><h2>' + model + '</h2></div><div class="min"><small>À partir de</small><b>' + min + " €</b></div></div>" +
+    res.innerHTML = '<div class="r-grid"><div class="r-main"><div class="r-head"><div><small>Choisissez vos réparations</small><h2>' + model + "</h2></div></div>" +
       q + '<div class="tiles">' + rows + "</div>" +
-      '<p class="fine">Prix TTC, pièce et main-d\'œuvre comprises · Diagnostic gratuit · Paiement en espèces ou virement instantané.</p></div>' + aside + "</div>" + bar;
+      '<p class="fine">Prix TTC · Diagnostic gratuit · Paiement en espèces ou virement instantané.</p></div>' + aside + "</div>" + bar;
   }
 
   var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
