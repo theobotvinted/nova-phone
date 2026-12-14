@@ -180,7 +180,7 @@
       var tot = document.getElementById("fTot"), wa = document.getElementById("fWa"), dv = document.getElementById("fDev");
       if (!tot) return;
       tot.hidden = !on.length;
-      document.getElementById("fTotL").textContent = on.length + (on.length > 1 ? " réparations" : " réparation");
+      document.getElementById("fTotL").innerHTML = "<b>Total</b><small>" + on.length + (on.length > 1 ? " réparations" : " réparation") + "</small>";
       document.getElementById("fTotV").textContent = sum + " €" + (quote ? " + sur devis" : "");
       var list = on.map(function (x) { return "- " + x.dataset.n + " : " + (x.dataset.v === "" ? "sur devis" : x.dataset.v + " €"); }).join("\n");
       wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais faire réparer mon " + model + "." + (on.length ? "\n" + list + "\nTotal : " + sum + " €" + (quote ? " + sur devis" : "") : ""));
