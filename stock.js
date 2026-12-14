@@ -24,7 +24,7 @@
     document.getElementById("catCount").textContent = nb ? nb + " modèle" + (nb > 1 ? "s" : "") + " disponible" + (nb > 1 ? "s" : "") : "";
     if (!nb) {
       grid.innerHTML = '<div class="stock-empty stock-none"><b>Aucun iPhone disponible pour le moment.</b>' +
-        "<p>Nos prochains iPhone reconditionnés seront publiés ici dès qu'ils seront prêts. Dites-nous le modèle, la capacité et le budget que vous cherchez : nous vous prévenons en priorité.</p>" +
+        "<p>Nos prochains iPhone reconditionnés seront publiés ici dès qu'ils seront prêts. Dites-moi le modèle, la capacité et le budget que vous cherchez : je vous préviens en priorité.</p>" +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je cherche un iPhone reconditionné. Modèle : \nCapacité : \nBudget : ") + '">Être prévenu sur WhatsApp</a></div>';
       return;
     }

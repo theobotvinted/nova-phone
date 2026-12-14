@@ -171,7 +171,7 @@
     function s4(panne) {
       var full = (/^Autre/.test(brand) ? "" : brand.replace(/ \(.*\)/, "") + " ") + model;
       step(4, 4, "Votre devis gratuit", '<div class="frecap"><div><small>Appareil</small><b>' + esc(full) + '</b></div><div><small>Panne</small><b>' + esc(panne) + "</b></div></div>" +
-        '<p class="fnote">Le prix dépend du modèle exact et de la pièce disponible. Envoyez votre demande : nous vous répondons rapidement avec un prix et un rendez-vous.</p>' +
+        '<p class="fnote">Le prix dépend du modèle exact et de la pièce disponible. Envoyez votre demande : je vous réponds rapidement avec un prix et un rendez-vous.</p>' +
         '<div class="fact"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, je voudrais un devis.\nAppareil : " + full + "\nPanne : " + panne) + '">Recevoir mon prix sur WhatsApp</a></div>');
     }
     function upd3() {
@@ -200,7 +200,7 @@
       if (e.target.id !== "fIn") return;
       var q = norm(e.target.value), box = document.getElementById("fModels");
       var list = q ? ALL.filter(function (m) { return norm(m).indexOf(q) >= 0; }) : Object.keys(GAMMES[gen]);
-      box.innerHTML = list.length ? list.map(function (m) { return '<button type="button" class="fopt" data-m="' + esc(m) + '">' + esc(m) + "</button>"; }).join("") : '<p class="fnote">Modèle introuvable. <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">Écrivez-nous</a>.</p>';
+      box.innerHTML = list.length ? list.map(function (m) { return '<button type="button" class="fopt" data-m="' + esc(m) + '">' + esc(m) + "</button>"; }).join("") : '<p class="fnote">Modèle introuvable. <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">Écrivez-moi</a>.</p>';
     });
     C.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "fOther") document.getElementById("fGo").click(); });
     back.addEventListener("click", function () { var f = hist.pop(); if (f) f(); });
@@ -444,7 +444,7 @@
   render();
   if (qs.get("q")) {
     document.getElementById("srchIn").value = qs.get("q");
-    document.getElementById("srchMsg").textContent = "Aucun résultat pour « " + qs.get("q") + " ». Choisissez votre modèle ci-dessous ou écrivez-nous sur WhatsApp.";
+    document.getElementById("srchMsg").textContent = "Aucun résultat pour « " + qs.get("q") + " ». Choisissez votre modèle ci-dessous ou écrivez-moi sur WhatsApp.";
   }
 })();
 
@@ -457,9 +457,10 @@
   var tip = el.parentNode.querySelector(".rail-tip"), more = el.parentNode.querySelector(".center .btn");
   if (!list.length) {
     el.className = "rail-none";
-    el.innerHTML = "<p><b>Nouveaux arrivages bientôt.</b> Nos iPhone reconditionnés sont publiés ici dès qu'ils sont prêts.</p>";
+    el.innerHTML = "<p><b>Nouveaux arrivages bientôt.</b> Les iPhone reconditionnés sont publiés ici dès qu'ils sont prêts.</p>";
     if (tip) tip.hidden = true;
     if (more) more.textContent = "Être prévenu d'un arrivage";
+    var trs = el.parentNode.querySelector(".trs"); if (trs) trs.hidden = true;
     return;
   }
   if (tip && list.length < 3) tip.hidden = true;
@@ -507,7 +508,7 @@
   var row = A.map(card).join("");
   var sec = document.createElement("section");
   sec.className = "avis";
-  sec.innerHTML = '<div class="wrap"><span class="eyebrow">Avis clients</span><h2 class="h2">Ils nous ont fait confiance</h2>' +
+  sec.innerHTML = '<div class="wrap"><span class="eyebrow">Avis clients</span><h2 class="h2">Ils m\'ont fait confiance</h2>' +
     '<p class="lead"><b class="av-moy">' + moy.toFixed(1).replace(".", ",") + "/5</b> sur " + A.length + " avis</p></div>" +
     '<div class="av-mq"><div class="av-tr" style="animation-duration:' + Math.max(25, A.length * 8) + 's">' + row + row + "</div></div>";
   foot.parentNode.insertBefore(sec, foot);
