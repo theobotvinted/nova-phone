@@ -464,7 +464,7 @@
     el.className = "rail-none";
     el.innerHTML = "<p><b>Nouveaux arrivages bientôt.</b> Les iPhone reconditionnés sont publiés ici dès qu'ils sont prêts.</p>";
     if (tip) tip.hidden = true;
-    if (more) more.textContent = "Être prévenu d'un arrivage";
+    if (more) (more.closest(".center") || more).hidden = true;
     var trs = el.parentNode.querySelector(".trs"); if (trs) trs.hidden = true;
     return;
   }
