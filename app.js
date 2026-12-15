@@ -305,11 +305,11 @@
     var F = "'Space Grotesk', Inter, Arial, sans-serif", d = new Date();
     var num = "DV-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
-    var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#071423"); g.addColorStop(1, "#0b3a4a");
+    var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#0b0b0b"); g.addColorStop(1, "#3a2f00");
     c.fillStyle = g; c.fillRect(0, 0, W, 260);
     c.strokeStyle = "#fff"; c.lineWidth = 8; rr(c, 100, 62, 66, 136, 18); c.stroke();
     c.fillStyle = "#fff"; rr(c, 124, 74, 18, 5, 2.5); c.fill();
-    c.fillStyle = "#22d3ee"; c.beginPath(); c.moveTo(140, 96); c.lineTo(118, 134); c.lineTo(133, 134); c.lineTo(126, 166); c.lineTo(149, 126); c.lineTo(134, 126); c.closePath(); c.fill();
+    c.fillStyle = "#FFD400"; c.beginPath(); c.moveTo(140, 96); c.lineTo(118, 134); c.lineTo(133, 134); c.lineTo(126, 166); c.lineTo(149, 126); c.lineTo(134, 126); c.closePath(); c.fill();
     c.fillStyle = "#fff"; c.font = "800 54px " + F; c.fillText("Zeo Phone", 220, 128);
     c.fillStyle = "#7dd3e3"; c.font = "500 28px " + F; c.fillText("Réparation iPhone · Lyon", 222, 172);
     c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 36px " + F; c.fillText("DEVIS", W - 70, 118);
@@ -317,7 +317,7 @@
     c.textAlign = "left";
     var y = 340;
     c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("APPAREIL", 70, y);
-    c.fillStyle = "#071423"; c.font = "800 44px " + F; c.fillText(model, 70, y + 56);
+    c.fillStyle = "#0b0b0b"; c.font = "800 44px " + F; c.fillText(model, 70, y + 56);
     y += 120;
     c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("RÉPARATION", 70, y); c.textAlign = "right"; c.fillText("PRIX TTC", W - 70, y); c.textAlign = "left";
     y += 22; c.fillStyle = "#e2e8f0"; c.fillRect(70, y, W - 140, 2);
@@ -326,13 +326,13 @@
       c.textAlign = "right"; c.font = "700 32px " + F; c.fillText(x[1] + " €", W - 70, y); c.textAlign = "left";
       y += 28; c.fillStyle = "#eef2f6"; c.fillRect(70, y, W - 140, 2);
     });
-    y += 40; c.fillStyle = "#071423"; rr(c, 70, y, W - 140, 110, 24); c.fill();
+    y += 40; c.fillStyle = "#0b0b0b"; rr(c, 70, y, W - 140, 110, 24); c.fill();
     c.fillStyle = "#fff"; c.font = "700 34px " + F; c.fillText("Total", 110, y + 68);
-    c.textAlign = "right"; c.fillStyle = "#5eead4"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
+    c.textAlign = "right"; c.fillStyle = "#FFE14D"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
     y += 170;
     c.fillStyle = "#334155"; c.font = "500 26px " + F;
     ["Pièce et main-d'œuvre comprises · Garantie 6 mois", "Diagnostic gratuit · Devis indicatif valable 30 jours"].forEach(function (t) { c.fillText(t, 70, y); y += 40; });
-    y += 20; c.fillStyle = "#14a6c2"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.vercel.app", 70, y);
+    y += 20; c.fillStyle = "#8C6A00"; c.font = "700 28px " + F; c.fillText("WhatsApp 07 52 92 02 27 · zeophone.vercel.app", 70, y);
     return { cv: cv, num: num };
   }
   function pdfFromJpeg(jpg, iw, ih) {
@@ -410,7 +410,7 @@
           '<a class="btn btn-wa pb-cta" target="_blank" rel="noopener" href="' + waHref + '">' + WA_SVG + "Envoyer mon devis</a>" +
           '<div class="q-dl"><button type="button" class="btn btn-dl" data-dl="png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Photo</button><button type="button" class="btn btn-dl" data-dl="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>PDF</button></div>'
         : '<div class="pb-p"><small>dès</small> ' + min + ' €</div><p class="pb-l">Cochez une ou plusieurs réparations : le total s\'affiche ici.</p>') +
-      '<div class="pb-q"><span class="pb-av" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="1.6" width="16" height="28.8" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17.6 9.4 12.3 17.7h3.9l-1.6 6.9 5.7-9.1h-3.9z" fill="#22d3ee"/></svg></span><span><b>Un doute sur la panne ?</b><a href="tel:+33752920227">07 52 92 02 27</a> · <a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, j'ai une question sur la réparation de mon " + model + ".") + '">WhatsApp</a></span></div>' +
+      '<div class="pb-q"><span class="pb-av" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="1.6" width="16" height="28.8" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17.6 9.4 12.3 17.7h3.9l-1.6 6.9 5.7-9.1h-3.9z" fill="#FFD400"/></svg></span><span><b>Un doute sur la panne ?</b><a href="tel:+33752920227">07 52 92 02 27</a> · <a target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + encodeURIComponent("Bonjour, j'ai une question sur la réparation de mon " + model + ".") + '">WhatsApp</a></span></div>' +
       CHK + "</aside>";
     var bar = it.length ? '<div class="t-bar"><span><b>' + tot + " €</b><small>" + it.length + (it.length > 1 ? " réparations" : " réparation") + '</small></span><a class="btn btn-wa" target="_blank" rel="noopener" href="' + waHref + '">Envoyer mon devis</a></div>' : "";
 
