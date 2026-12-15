@@ -1169,3 +1169,7 @@ footer.site{margin-top:0}
 #fTotL{display:flex;flex-direction:column;line-height:1.15}
 #fTotL b{font:700 18px 'Space Grotesk',sans-serif}
 #fTotL small{font-size:13px;font-weight:500;opacity:.85}
+
+/* Sélection des pièces : aucune animation */
+#res .line,#res .quote,#res .tbox,#res .t-bar,#res.fade .p,#res.fade .qnote,#res.fade .r-head .min b,
+.flow-c.in .fprice,.fprice,.fck,.line,.line .ck,.tiles .line,.tiles .line::after,.pk,.pk::after,#fTot{animation:none!important;transition:none!important}
