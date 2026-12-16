@@ -18,6 +18,10 @@
   /* Écran Apple d'origine démonté (selon modèles) */
   var DEMO = { "iPhone 12 mini": 140, "iPhone 12": 130, "iPhone 12 Pro": 130, "iPhone 12 Pro Max": 220, "iPhone 13 mini": 210, "iPhone 13": 150, "iPhone 13 Pro": 180, "iPhone 13 Pro Max": 210, "iPhone 14": 150, "iPhone 14 Plus": 190, "iPhone 14 Pro": 220, "iPhone 14 Pro Max": 300, "iPhone 15": 190, "iPhone 15 Plus": 190, "iPhone 15 Pro": 290, "iPhone 15 Pro Max": 290, "iPhone 16e": 190, "iPhone 16": 240, "iPhone 16 Plus": 220, "iPhone 16 Pro": 310, "iPhone 16 Pro Max": 390, "iPhone 17e": 190, "iPhone 17": 310, "iPhone Air": 380, "iPhone 17 Pro": 390, "iPhone 17 Pro Max": 410 };
   var OLD = ["8 / SE", "X / XS / XR", "11"];
+  /* Lentille caméra : prix par modèle à renseigner ici, ex. { "iPhone 13": 30 }. Sans prix = sur devis. */
+  var LENS = {};
+  /* Écouteur interne : prix par modèle à renseigner ici, ex. { "iPhone 13": 40 }. Sans prix = sur devis. */
+  var EAR = {};
   var NOPREM = ["iPhone X", "iPhone XS", "iPhone XS Max"]; /* pas d'écran « premium » sur ces modèles */
 
   var ICONS = {
@@ -29,6 +33,7 @@
     plug: '<rect x="9.7" y="1.8" width="4.6" height="7.6" rx="2.3"/><path d="M11.1 3.6h1.8M11.1 5.1h1.8M11.1 6.6h1.8M11.1 8.1h1.8" stroke-width="1"/><path d="M8 10.4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5.5c0 .9-.4 1.6-1.1 2.1l-1.1.9h-3.6l-1.1-.9A2.6 2.6 0 0 1 8 15.9z" fill="currentColor" stroke="none"/><rect x="10.7" y="18.6" width="2.6" height="2" rx=".6" fill="currentColor" stroke="none"/><path d="M12 20.6v2.6" stroke-width="2.2"/>',
     lens: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M14.5 4.8l-2.2 4.4 2.6 1.4-1.6 3.2"/>',
     clean: '<path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/><path d="M18 3.5v3M16.5 5h3"/>',
+    ear: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9.8 5h4.4" stroke-width="2.2"/><path d="M10 12.2a2 2 0 1 1 4 0c0 1.5-1.6 1.8-1.6 3.4a1.4 1.4 0 0 1-2.4 1"/>',
     spk: '<path d="M3.5 9h4l5-4v14l-5-4h-4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.6a7.4 7.4 0 0 1 0 10.8"/>'
   };
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[k] + "</svg>"; }
@@ -42,6 +47,7 @@
     ["Caméra avant", "Selfie flou ou noir", "front", 5],
     ["Connecteur de charge", "Charge mal ou plus du tout", "plug", 6],
     ["Haut-parleur", "Son faible, grésille", "spk", 7],
+    ["Écouteur interne", "On entend mal pendant les appels", "ear", 10],
     ["Nettoyage complet", "Haut-parleurs et connecteur de charge", "clean", 9]
   ];
 
@@ -119,7 +125,7 @@
     var PANNES = { ipad: ["Écran / vitre cassée", "Batterie", "Connecteur de charge", "Bouton / caméra", "Ne s'allume plus", "Autre panne"],
                    ordinateur: ["Écran cassé", "Batterie", "Clavier / trackpad", "Lent / virus / nettoyage", "Ne s'allume plus", "Autre panne"],
                    telephone: ["Écran cassé", "Batterie", "Connecteur de charge", "Caméra", "Vitre arrière", "Autre panne"] };
-    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur", "Lentille caméra arrière"];
+    var NAMES = ["Écran", "", "Batterie", "Vitre arrière", "Caméra arrière", "Caméra avant", "Connecteur de charge", "Haut-parleur", "Lentille caméra arrière", "", "Écouteur interne"];
     var dev = "telephone", brand = null, gen = null, model = null, hist = [];
     function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function step(n, total, title, html) {
@@ -152,9 +158,9 @@
       if (isApplePhone()) {
         var g = null; for (var k in GAMMES) if (GAMMES[k][model]) g = k;
         var p = GAMMES[g][model], rows = [];
-        [0, 2, 6, 4, 8, 3, 5, 7].forEach(function (i) {
+        [0, 2, 6, 4, 8, 3, 5, 7, 10].forEach(function (i) {
           var name = NAMES[i]; if (i === 3 && ["8 / SE", "X / XS / XR", "11", "12", "13"].indexOf(g) >= 0) name = "Châssis";
-          var v = p[i], key = i === 0 ? "e" : String(i);
+          var v = i === 8 ? LENS[model] : i === 10 ? EAR[model] : p[i], key = i === 0 ? "e" : String(i);
           var pa = PARTS.filter(function (x) { return (x[3] == null ? 0 : x[3]) === i; })[0] || [];
           var d = name === "Châssis" ? "Dos et contour abîmés" : pa[1] || "";
           rows.push('<button type="button" class="fprice" data-k="' + key + '" data-n="' + esc(name) + '" data-v="' + (v == null ? "" : v) + '" aria-pressed="false"><span><i class="fck"></i><i class="fic">' + svg(pa[2]) + '</i><span class="fnm"><span class="fn">' + name + (i === 0 && p[0] != null && NOPREM.indexOf(model) < 0 ? " <small>premium</small>" : "") + '</span><em>' + esc(d) + "</em></span></span>" + (v == null ? '<b class="fsd">Sur devis</b>' : "<b>" + v + " €</b>") + "</button>");
@@ -278,10 +284,8 @@
     var noSoft = p[0] == null;
     return { p: p, oled: oled, QL: QL, np: np, noSoft: noSoft, qv: noSoft ? 1 : qual };
   }
-  /* Lentille caméra : prix par modèle à renseigner ici, ex. { "iPhone 13": 30 }. Sans prix = sur devis. */
-  var LENS = {};
   var CLEAN = 10; /* nettoyage haut-parleurs + connecteur, tous modèles */
-  function priceOf(f, i) { if (i === 9) return CLEAN; if (i === 8) return LENS[model] != null ? LENS[model] : null; return i == null ? (f.qv === 0 ? f.p[0] : null) : f.p[i]; }
+  function priceOf(f, i) { if (i === 9) return CLEAN; if (i === 8) return LENS[model] != null ? LENS[model] : null; if (i === 10) return EAR[model] != null ? EAR[model] : null; return i == null ? (f.qv === 0 ? f.p[0] : null) : f.p[i]; }
   var CHASSIS = ["8 / SE", "X / XS / XR", "11", "12", "13"]; /* avant l'iPhone 14 : châssis complet */
   function nameOf(x) { return x[3] === 3 && CHASSIS.indexOf(gen) >= 0 ? "Châssis" : x[0]; }
   function items(f) {
@@ -391,8 +395,8 @@
     var rows = PARTS.map(function (x) {
       var key = x[3] == null ? "e" : String(x[3]), on = SEL.has(key), pr = priceOf(f, x[3]);
       var d = nameOf(x) === "Châssis" ? "Dos et contour abîmés" : x[1];
-      if (pr == null && (x[3] === 8 || x[3] == null))
-        return '<a class="line" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(x[3] === 8 ? "Bonjour, je voudrais un devis pour la lentille caméra de mon " + model + "." : "Bonjour, quel est le prix d'un écran original pour mon " + model + " ?") + '">' +
+      if (pr == null && (x[3] === 8 || x[3] === 10 || x[3] == null))
+        return '<a class="line" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(x[3] === 8 || x[3] === 10 ? "Bonjour, je voudrais un devis pour " + (x[3] === 8 ? "la lentille caméra" : "l'écouteur interne") + " de mon " + model + "." : "Bonjour, quel est le prix d'un écran original pour mon " + model + " ?") + '">' +
           '<span class="ck" aria-hidden="true" style="visibility:hidden"></span><span class="ico">' + svg(x[2]) + '</span>' +
           '<span><b>' + x[0] + '</b><span class="d">' + d + '</span></span><span class="p"><small>' + (x[3] == null ? "Prix sur WhatsApp →" : "Sur devis →") + '</small></span></a>';
       return '<button type="button" class="line' + (on ? " on" : "") + '" data-pick="' + key + '"' + (pr == null ? " disabled" : "") + ' aria-pressed="' + on + '">' +
