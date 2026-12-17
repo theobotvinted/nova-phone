@@ -1227,3 +1227,4 @@ input::placeholder,textarea::placeholder{color:#7c818b}
 .msel select option{background:#141414;color:#fff}
 .msel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 #gens[hidden]{display:none!important}
+#models.chips{display:flex}
