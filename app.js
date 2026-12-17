@@ -306,10 +306,10 @@
   function devisCanvas(it, tot) {
     var W = 1080, H = 820 + it.length * 92, cv = document.createElement("canvas"), c = cv.getContext("2d");
     cv.width = W; cv.height = H;
-    var F = "'Space Grotesk', Inter, Arial, sans-serif", d = new Date();
+    var F = "'Plus Jakarta Sans', Inter, Arial, sans-serif", d = new Date();
     var num = "DV-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
-    var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#071423"); g.addColorStop(1, "#0b3a4a");
+    var g = c.createLinearGradient(0, 0, W, 260); g.addColorStop(0, "#0a0a0a"); g.addColorStop(1, "#0b3a4a");
     c.fillStyle = g; c.fillRect(0, 0, W, 260);
     c.strokeStyle = "#fff"; c.lineWidth = 8; rr(c, 100, 62, 66, 136, 18); c.stroke();
     c.fillStyle = "#fff"; rr(c, 124, 74, 18, 5, 2.5); c.fill();
@@ -321,7 +321,7 @@
     c.textAlign = "left";
     var y = 340;
     c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("APPAREIL", 70, y);
-    c.fillStyle = "#071423"; c.font = "800 44px " + F; c.fillText(model, 70, y + 56);
+    c.fillStyle = "#0a0a0a"; c.font = "800 44px " + F; c.fillText(model, 70, y + 56);
     y += 120;
     c.fillStyle = "#64748b"; c.font = "600 24px " + F; c.fillText("RÉPARATION", 70, y); c.textAlign = "right"; c.fillText("PRIX TTC", W - 70, y); c.textAlign = "left";
     y += 22; c.fillStyle = "#e2e8f0"; c.fillRect(70, y, W - 140, 2);
@@ -330,7 +330,7 @@
       c.textAlign = "right"; c.font = "700 32px " + F; c.fillText(x[1] + " €", W - 70, y); c.textAlign = "left";
       y += 28; c.fillStyle = "#eef2f6"; c.fillRect(70, y, W - 140, 2);
     });
-    y += 40; c.fillStyle = "#071423"; rr(c, 70, y, W - 140, 110, 24); c.fill();
+    y += 40; c.fillStyle = "#0a0a0a"; rr(c, 70, y, W - 140, 110, 24); c.fill();
     c.fillStyle = "#fff"; c.font = "700 34px " + F; c.fillText("Total", 110, y + 68);
     c.textAlign = "right"; c.fillStyle = "#5eead4"; c.font = "800 50px " + F; c.fillText(tot + " €", W - 110, y + 72); c.textAlign = "left";
     y += 170;
