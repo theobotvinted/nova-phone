@@ -379,7 +379,7 @@
 
   function render() {
     document.getElementById("gens").innerHTML = gens.map(function (g) { return '<button type="button" class="' + (g === gen ? "on" : "") + '" data-g="' + g + '">' + g + "</button>"; }).join("");
-    document.getElementById("models").innerHTML = gens.slice().reverse().map(function (g) { return Object.keys(GAMMES[g]).map(function (m) { return '<button type="button" class="' + (m === model ? "on" : "") + '" data-m="' + m + '">' + m.replace("iPhone ", "") + "</button>"; }).join(""); }).join("");
+    document.getElementById("models").innerHTML = '<div class="msel"><select id="mSel" aria-label="Modèle">' + gens.slice().reverse().map(function (g) { return '<optgroup label="' + (/^\d+$/.test(g) ? "iPhone " + g : "iPhone " + g) + '">' + Object.keys(GAMMES[g]).map(function (m) { return '<option value="' + m + '"' + (m === model ? " selected" : "") + ">" + m + "</option>"; }).join("") + "</optgroup>"; }).join("") + "</select></div>";
     var f = info(), vals = f.p.filter(function (x, i) { return x != null && i !== 1; }), min = Math.min.apply(null, vals);
 
     var q = "";
@@ -430,7 +430,7 @@
     if (b.dataset.dl) { downloadDevis(b.dataset.dl); return; }
     var fade = false;
     if (b.dataset.g) { gen = b.dataset.g; model = Object.keys(GAMMES[gen])[0]; SEL.clear(); fade = true; }
-    else if (b.dataset.m) { if (b.dataset.m !== model) { SEL.clear(); fade = true; } model = b.dataset.m; gen = genOf(model); }
+    else if (b.dataset.m) { if (b.dataset.m !== model) { SEL.clear(); fade = true; } model = b.dataset.m; }
     else if (b.dataset.q) { if (qual === +b.dataset.q) return; qual = +b.dataset.q; fade = true; }
     else if (b.dataset.pick) { var k = b.dataset.pick; SEL.has(k) ? SEL.delete(k) : SEL.add(k); }
     else return;
