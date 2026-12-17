@@ -1177,3 +1177,8 @@ footer.site{margin-top:0}
 /* Logo en gras */
 .lg-w>span{font-weight:700}
 .lg-w>span i{font-weight:700}
+/* FAQ bas de page */
+#faq .faq{max-width:900px}
+#faq .faq .h2{margin-bottom:12px}
+#faq .faq details p+p{margin-top:8px}
+#faq .faq details p b{color:var(--ink,#0a1230)}
