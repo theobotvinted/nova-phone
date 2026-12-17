@@ -1182,3 +1182,9 @@ footer.site{margin-top:0}
 #faq .faq .h2{margin-bottom:12px}
 #faq .faq details p+p{margin-top:8px}
 #faq .faq details p b{color:var(--ink,#0a1230)}
+/* Nouveau logo ZP + ZEOPHONE */
+.logo{gap:12px}
+.logo .lg-zp{height:30px;width:auto;flex:none}
+.logo .lg-wm{height:19px;width:auto;flex:none}
+@media (max-width:640px){.logo .lg-zp{height:26px}.logo .lg-wm{height:16px}}
+footer.site .logo{flex-wrap:nowrap;display:inline-flex}
