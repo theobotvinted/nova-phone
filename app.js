@@ -379,7 +379,7 @@
 
   function render() {
     document.getElementById("gens").innerHTML = gens.map(function (g) { return '<button type="button" class="' + (g === gen ? "on" : "") + '" data-g="' + g + '">' + g + "</button>"; }).join("");
-    document.getElementById("models").innerHTML = '<div class="msel"><select id="mSel" aria-label="Modèle">' + Object.keys(GAMMES[gen]).map(function (m) { return '<option value="' + m + '"' + (m === model ? " selected" : "") + ">" + m + "</option>"; }).join("") + "</select></div>";
+    document.getElementById("models").innerHTML = '<div class="msel"><select id="mSel" aria-label="Modèle">' + gens.slice().reverse().map(function (g) { return '<optgroup label="' + (/^\d+$/.test(g) ? "iPhone " + g : "iPhone " + g) + '">' + Object.keys(GAMMES[g]).map(function (m) { return '<option value="' + m + '"' + (m === model ? " selected" : "") + ">" + m + "</option>"; }).join("") + "</optgroup>"; }).join("") + "</select></div>";
     var f = info(), vals = f.p.filter(function (x, i) { return x != null && i !== 1; }), min = Math.min.apply(null, vals);
 
     var q = "";
@@ -440,7 +440,7 @@
 
   document.querySelector(".picker").addEventListener("change", function (e) {
     if (e.target.id !== "mSel") return;
-    if (e.target.value !== model) { SEL.clear(); model = e.target.value; render(); res.classList.remove("fade"); void res.offsetWidth; res.classList.add("fade"); }
+    if (e.target.value !== model) { SEL.clear(); model = e.target.value; gen = genOf(model); render(); res.classList.remove("fade"); void res.offsetWidth; res.classList.add("fade"); }
   });
 
   document.getElementById("srch").addEventListener("submit", function (e) {

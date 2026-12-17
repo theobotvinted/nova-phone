@@ -1226,3 +1226,4 @@ input::placeholder,textarea::placeholder{color:#7c818b}
 .msel select{width:100%;appearance:none;-webkit-appearance:none;padding:12px 40px 12px 14px;border-radius:12px;border:1.5px solid var(--blue);background:rgba(34,211,238,.08);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 .msel select option{background:#141414;color:#fff}
 .msel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#gens[hidden]{display:none!important}
